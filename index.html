@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Adele Labs · Удаление вируса</title>
+<style>
+:root{--bg:#f2f3f5;--card:#fff;--tx:#1b1b1f;--mu:#687080;--bd:#e7e9ee;--chip:#f4f5f8;--btn:#16171a;--btx:#fff;--accent:#4e62ce;--soft:#eef1ff;--green:#16774e;--good:#e1f8e9;--bad:#ffebe7;--red:#bd4234;--sb:#c6cbd6;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root[data-theme=dark]{color-scheme:dark;--sb:#3a4152;--bg:#111317;--card:#1c1f26;--tx:#eceef3;--mu:#a4aabb;--bd:#343945;--chip:#272c36;--btn:#f2f3f5;--btx:#16171a;--accent:#adbcff;--soft:#303958;--green:#88eab0;--good:#203c33;--red:#ffb193;--bad:#472e2c}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--sb) transparent}
+body,html,h1,h2,h3,p{margin:0}body{display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;display:flex;align-items:center;gap:9px;border:none;background:none;padding:0;justify-content:center;border-radius:11px;transition:background .16s,transform .15s;font-size:14px;font-weight:550}
+button:hover{background:var(--chip)}button:active{transform:scale(.975)}button:focus-visible,input:focus-visible{outline:3px solid #899dfa;outline-offset:1px}
+.i{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--bd)}
+.brand,nav,.row,.tag,.square,.pic,.bar,.phase,.tray,.actions,.ticker,.appLine,.title{display:flex;align-items:center;gap:10px}
+.brand b{font-size:18px;letter-spacing:-.02em}.brand small{display:block;color:var(--mu);font-size:12px;line-height:1.1}
+.mk{width:36px;height:36px;padding:7px;background:#16171a;color:#fff;border-radius:11px}
+nav,.square,.pill,.tag{background:var(--chip);padding:4px;border-radius:14px}nav{gap:4px}
+nav button,.pill,.solid{padding:9px 16px}
+nav button.active,.solid{color:var(--btx);background:var(--btn)}.solid:hover{opacity:.85;background:var(--btn)}
+.square{width:38px;height:38px;border-radius:11px;justify-content:center;flex:none}
+.square:hover,.pill:hover{box-shadow:inset 0 0 0 1px var(--mu)}
+.end{justify-content:flex-end}.between{justify-content:space-between}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(334px,26vw,412px);gap:16px;padding:18px 24px 22px;max-width:1840px;width:100%;margin:auto}
+section,aside{background:var(--card);border-radius:20px;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{letter-spacing:-.025em;font-size:20px;line-height:1.25}h3{font-size:17px}
+small,.muted{color:var(--mu);font-size:13px;font-weight:400}.tag{border-radius:9px;font-size:12px;padding:5px 10px;font-weight:600;white-space:nowrap;gap:7px}
+.bar{padding:14px 19px;min-height:62px}.bar h2{font-size:17px}.bar .square{width:32px;height:32px;background:none;border-radius:8px}.bar .square:hover{background:var(--chip)}
+.bar .right{margin-left:auto;display:flex;gap:14px;align-items:center}
+.bad{background:var(--bad);color:var(--red)}.good{background:var(--good);color:var(--green)}.blue{background:var(--soft);color:var(--accent)}
+.dot{width:7px;height:7px;background:currentColor;border-radius:50%;display:inline-block}
+#desk{flex:1;position:relative;overflow:hidden;isolation:isolate;background:#b1b4f7}
+#scene{position:absolute;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+#shortcuts{position:absolute;left:1.2%;top:3%;display:flex;flex-direction:column;height:94%;gap:clamp(4px,1.3vh,17px)}
+.shortcut{flex-direction:column;padding:7px 3px;width:88px;gap:5px;color:white;font-size:13px;font-weight:600;text-shadow:0 1px 3px #1a1747,0 1px 6px #1a1747aa;min-height:0}
+.shortcut:hover,.shortcut:focus-visible{background:#ffffff35;box-shadow:inset 0 0 0 1px #ffffff38}
+.art{width:48px;height:48px;display:block;filter:drop-shadow(0 3px 4px #20215130)}
+.tray{display:grid;grid-template-columns:1fr auto 1fr;padding:6px 16px;background:color-mix(in srgb,var(--card) 89%,#b5bcfa);min-height:56px}
+.tray .mk{width:25px;height:25px;padding:4px;border-radius:7px}.tray button{font-size:13px;gap:8px;height:42px;padding:0 6px;position:relative}
+.tray button:hover,.tray .opened{background:#9399bd26}.tray .art{width:32px;height:32px;filter:none}.tray .opened:after,.tray .sleep:after{content:'';position:absolute;bottom:0;height:3px;width:15px;background:var(--accent);border-radius:3px}.tray .sleep:after{width:5px;background:var(--mu)}
+.ticker{gap:13px;font-size:14px;font-weight:550;justify-content:flex-end;font-variant-numeric:tabular-nums}
+#dock{gap:6px}#start{justify-self:start}
+#win{width:min(67%,840px);height:61%;min-height:min(350px,94%);position:absolute;left:51%;top:48%;transform:translate(-50%,-50%);border-radius:15px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;box-shadow:0 25px 60px -13px #17113e75,0 4px 14px #19153b2b,0 0 0 1px #17182b25}
+#win.max{inset:0!important;transform:none;width:100%;height:100%;border-radius:0}
+.title{padding:0 11px 0 17px;background:var(--chip);height:45px;flex:none;user-select:none;touch-action:none;cursor:grab;font-size:14px;font-weight:600}
+.title:active{cursor:grabbing}.title .actions{margin-left:auto;gap:1px}.actions button{height:31px;width:33px;border-radius:8px}.actions button:hover{background:#9994ac33}.actions button:last-child:hover{background:#da544b;color:white}
+#win.console{background:#171921;color:#e3e7f2;--sb:#424859}
+.console .title{background:#292c37;color:#f5f6fc;border-bottom:1px solid #ffffff0b}
+.console .actions{color:#d5d9e3}
+#term{overflow:auto;flex:1;cursor:text;padding:22px 24px;color:#e0e3ef;font:clamp(14px,1.07vw,17px)/1.6 var(--mono);overscroll-behavior:contain}
+.dim{color:#a5adc4}.mint{color:#87e8b3}.violet{color:#a9b5ff}.coral{color:#ff928d}.notice{display:flex;gap:18px;align-items:center;margin:22px 0 24px}.notice strong{display:block;color:#ff8885;font-size:1.12em;margin-bottom:3px}.notice strong.safe{color:#87e8b3}
+#bug{width:68px;flex:none;filter:drop-shadow(0px 0px 12px #ff73731f)}
+#term p{margin-bottom:13px}#term .cmd{margin-top:12px;overflow-wrap:anywhere}#term .result{white-space:pre-wrap;overflow-wrap:anywhere}
+#prompt{display:flex;align-items:center;gap:.6em;position:relative;margin-top:12px}
+#in{min-width:0;flex:1;background:none;border:0;padding:0;border-radius:0;outline:none;color:#fff;caret-color:#94edc0}
+#prompt span{white-space:nowrap}#prompt:has(#in:placeholder-shown) #prefix:after{content:'';position:absolute;width:.57em;height:1.15em;top:.22em;margin-left:.6em;background:#b7c2d7;pointer-events:none}
+#in:placeholder-shown{caret-color:transparent}#prompt:focus-within #prefix:after{animation:blink 1.15s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+#send{color:#cad0df;background:#ffffff14;border-radius:6px;width:29px;height:24px;display:none}
+#app{padding:20px;overflow:auto;flex:1}#app h3{margin-bottom:8px}#app p,dialog p{margin:10px 0;color:var(--mu);line-height:1.55}.appLine{padding:12px 3px;border-bottom:1px solid var(--bd);font-size:14px;overflow-wrap:anywhere}.appLine b{margin-right:auto}.appLine small{text-align:right}
+#menu{position:absolute;bottom:8px;left:10px;padding:12px;background:var(--card);border-radius:16px;width:236px;box-shadow:0 10px 36px #16172f45;max-height:96%;overflow:auto;z-index:3}
+#menu button{width:100%;justify-content:flex-start;padding:8px}#menu .art{width:32px;height:32px}
+aside{padding:22px;overflow:auto}#progress{height:7px;display:flex;gap:3px;margin:15px 0 21px;flex:none}
+#progress i{background:var(--bd);flex:1;border-radius:3px}#progress .done{background:#6c80ed}
+#phases{display:grid;gap:6px}.phase{gap:12px;width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:14px;justify-content:flex-start;text-align:left;font-size:14px;font-weight:600}
+.pic{height:36px;width:36px;border-radius:11px;justify-content:center;color:#212333;flex:none}
+.phase small{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phase.on{background:var(--soft);border-color:#b7c3ff;color:var(--accent)}.on small{color:inherit;font-weight:600}
+.phase:hover{border-color:var(--accent)}
+#task{border-top:1px solid var(--bd);margin-top:21px;padding-top:20px}
+.step{font-weight:650;font-size:13px;color:var(--accent);display:flex;align-items:center;gap:7px}
+#task h2{margin:9px 0;font-size:19px}#task p{font-size:14px;color:var(--mu);line-height:1.55}
+code{font:600 .96em var(--mono);overflow-wrap:anywhere}
+.insert{background:var(--chip);border-radius:12px;width:100%;padding:12px 14px;justify-content:flex-start;margin-top:16px;min-height:46px}
+.insert code{font-size:15px;color:var(--tx);text-align:left}.insert .i:last-child{margin-left:auto;color:var(--mu)}.insert:hover{background:var(--soft)}
+#hint{margin-top:auto;padding-top:20px}
+#hint button{width:100%;padding:12px;background:var(--chip);border-radius:12px;justify-content:flex-start}#hint button:hover{background:var(--soft)}#hint .i:last-child{margin-left:auto}
+#hint p{font-size:14px;line-height:1.5;padding:11px 5px 2px}
+#pc.big{position:fixed;inset:0;z-index:10;border-radius:0}
+dialog{background:var(--card);color:var(--tx);border:none;border-radius:20px;width:min(510px,94%);padding:23px;max-height:88dvh;box-shadow:0 25px 65px #10162c30}dialog::backdrop{background:#0b0f1c77;backdrop-filter:blur(3px)}dialog .actions{justify-content:flex-end;margin-top:19px}dialog .actions button{width:auto;height:auto;padding:10px 16px}dialog .actions .solid:hover{background:var(--btn)}
+dialog .heading{margin-bottom:17px}dialog .tag{width:fit-content;margin-bottom:10px}
+.list{padding:0;list-style:none}li{padding:10px 0;display:flex;align-items:flex-start;gap:11px;font-size:14px}li .tag{min-width:28px;justify-content:center}
+#ref{grid-column:1/-1;overflow:auto;padding:24px max(24px,5%)}#ref p{margin:8px 0 15px;color:var(--mu)}#ref input{background:var(--chip);padding:11px 14px;border:none;border-radius:11px;width:100%}#catalog{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;margin-top:18px}#catalog button{padding:14px;justify-content:flex-start;text-align:left;border:1px solid var(--bd)}#catalog code{color:var(--accent);display:block;margin-bottom:4px}#catalog .i{margin-left:auto}
+#report{padding:16px;border-radius:13px;background:var(--chip);font-size:14px;line-height:1.7;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-height:860px){main{padding:13px 18px 16px;gap:14px}aside{padding:18px}#progress{margin:12px 0 16px}.phase{padding:8px 10px}.pic{height:33px;width:33px;border-radius:10px}#task{padding-top:15px;margin-top:16px}#task h2{margin:6px 0}#hint{padding-top:14px}.insert{margin-top:12px}.bar{min-height:54px;padding:10px 16px}.tray{min-height:50px;padding:4px 13px}}
+@media(max-height:765px){header{padding:7px 18px}aside{padding:15px 17px}#progress{margin:10px 0 12px}.phase{padding:6px 10px}.pic{height:30px;width:30px}#phases{gap:5px}#task{margin-top:13px;padding-top:13px}#hint button,.insert{padding:9px 12px;min-height:39px}#task p{line-height:1.42}.notice{margin:16px 0}#term{padding:17px 19px}#shortcuts{gap:3px}.shortcut .art{width:43px;height:43px}}
+@media(max-width:1150px){main{grid-template-columns:minmax(0,1fr) 310px;padding:12px;gap:12px}aside{padding:16px}.phase{gap:9px}#win{width:71%;left:51.5%}.shortcut{width:74px;font-size:12px}#term{padding:17px}.notice{gap:12px}#bug{width:54px}.bar{gap:7px}.bar .right{gap:6px}}
+@media(max-width:990px){.tray #start span,.helptext{display:none}.pill{padding:10px}.tray{padding-inline:9px}#dock{gap:0}.ticker{gap:8px}.tag{padding:5px 7px}.bar h2{font-size:15px}#win{width:75%;left:52%}.shortcut{width:65px;font-size:11px}.shortcut .art{width:39px;height:39px}.notice{font-size:13px}#term{font-size:13px}#shortcuts{left:0}.phase{font-size:13px}}
+@media(max-width:870px),(max-height:635px){body{height:auto;min-height:100dvh}main{display:flex;flex-direction:column;flex:1}#pc{min-height:570px;height:72dvh}#pc.big{height:100dvh;min-height:0}aside{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}#task{margin:0;border:none;padding:0}#hint{margin-top:2px}.tray #start span{display:inline}#term{font-size:14px}#catalog{grid-template-columns:1fr}#ref{flex:1}}
+@media(max-width:750px){header{padding:10px 12px;grid-template-columns:1fr auto}nav{grid-column:1/-1;grid-row:2}nav button{flex:1;padding:7px 3px;font-size:13px}#tools{gap:6px}#pc{min-height:510px;height:66dvh}#win{min-height:min(310px,95%);height:73%}main{padding:9px;gap:9px}.art{height:39px;width:39px}.tray #start span{display:none}#term{font-size:13px}.bar h2{font-size:14px}.bar{padding:7px 11px;min-height:46px}.bar .tag{font-size:11px}.phase{padding:6px 8px}.pic{height:29px;width:29px}.phase small{font-size:11px}aside{gap:12px;grid-template-columns:minmax(222px,1fr) 1.25fr}#shortcuts{gap:6px}.shortcut{padding:3px 1px}.notice{margin:13px 0}.title{height:38px}}
+@media(max-width:600px){aside{display:flex;padding:15px;gap:6px}aside .intro{display:contents}#phases{order:5;display:flex;gap:6px}#phases .phase{justify-content:center;padding:6px 3px}#phases .name,#phases small,#phases .phase>.i,.pcname,.ticker #network{display:none}#progress{margin:6px 0 10px}#task h2{font-size:17px}#hint{padding:8px 0}#win{width:95%;left:50%;top:58%;height:78%;min-height:0}#shortcuts{flex-direction:row;top:1%;width:100%;height:auto;justify-content:space-evenly;gap:1px}.shortcut .art{width:34px;height:34px}.shortcut{gap:1px;font-size:10px}#pc{height:57dvh;min-height:435px}.tray{min-height:44px;padding:2px 6px}.tray button{height:37px;padding:0 4px}.tray .art{width:27px;height:27px}.ticker{font-size:12px}.title{height:35px;font-size:13px;padding-inline:11px 4px}#term{padding:12px;font-size:12px;line-height:1.45}#bug{width:43px}.notice{gap:10px;font-size:12px}#send{display:flex}#ref{padding:16px}.bar .right{gap:2px}.bar{gap:4px}.bar .right .square{width:28px}.brand{gap:7px}.brand b{font-size:16px}.brand small{font-size:10px}#task p{font-size:13px}#task .insert{margin:10px 0 0}.brand .mk{width:32px;height:32px}#app{padding:12px}.appLine{font-size:12px}.tray .mk{width:22px;height:22px}.notice strong{font-size:13px}#prompt{gap:5px}}
+@media(pointer:coarse){#send{display:flex}}
+@media(min-width:871px) and (max-height:705px){#progress{margin:8px 0}.phase{padding:4px 9px}.pic{height:27px;width:27px}#hint{padding-top:8px}#task{margin-top:10px;padding-top:10px}#task h2{font-size:17px}#task p{font-size:13px}}
+@media(min-width:871px){#hint p{background:var(--chip);padding:12px;border-radius:10px;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><header><div class="brand">
+<svg class="mk" fill="currentColor" viewBox="0 0 361 462"><path pathLength="1" d="M361 111.247C361 49.9761 311.288 0.127619 250.138 0.0236722C250.138 0.0236722 250.069 0.0236722 250.045 0.0236722C250.022 0.0236722 249.976 0.0236722 249.953 0.0236722C249.907 0.0236722 249.873 0.0236722 249.826 0.0236722C230.119 -0.299719 210.885 2.69165 192.712 8.91694C153.171 22.4301 118.657 51.6393 95.5487 91.1739C55.9962 158.809 66.063 241.793 95.9868 306.391L0 439.836H27.2601L107.368 328.474C112.488 337.413 117.954 345.868 123.697 353.698C148.823 387.932 178.851 410.107 199.607 422.685C263.791 461.561 346.459 462 349.941 462H361V295.719H261.035V221.928C317.089 216.338 361 168.846 361 111.259V111.247ZM111.093 285.359C87.6382 227.195 82.6682 157.007 114.621 102.354C125.207 84.2672 138.434 68.6635 153.517 56.1668C144.222 72.4172 138.883 91.2085 138.883 111.236C138.883 144.349 153.424 174.112 176.418 194.497L111.081 285.347L111.093 285.359ZM238.895 417.603C229.37 413.688 219.972 409.114 211.035 403.697C191.997 392.171 164.483 371.843 141.501 340.555C136.289 333.463 131.377 325.864 126.787 317.86H238.895V417.603ZM238.895 295.707H130.915L194.372 207.479C207.714 215.241 222.797 220.311 238.895 221.916V295.707ZM238.895 199.545C227.606 198.136 216.951 194.659 207.368 189.416L238.895 145.596V199.556V199.545ZM338.86 317.86V439.374C323.212 438.404 292.919 435.274 261.023 425.468V317.86H338.86ZM189.471 176.364C172.013 160.091 161.012 136.957 161.012 111.236C161.012 62.1264 200.899 22.176 249.93 22.176C298.961 22.176 338.848 62.1264 338.848 111.236C338.848 156.58 304.819 194.047 261.012 199.533V76.8869L189.471 176.364Z"/></svg><div><b>Adele Labs</b><small>Кибербезопасность</small></div></div><nav id="nav"></nav><div class="row end" id="tools"></div></header>
+<main><section id="pc">
+<div class="bar"><span id="monitor"></span><h2>Рабочий стол</h2><span class="tag pcname">PC-07</span>
+<div class="right"><span class="tag bad" id="state"></span><button class="square" id="wide" title="Развернуть рабочий стол" aria-label="Развернуть рабочий стол"></button></div></div>
+<div id="desk"><canvas id="scene" aria-hidden="true"></canvas><div id="shortcuts"></div>
+<div id="win" class="console"><div class="title" id="title"><span id="wicon"></span><span id="wname">Терминал</span><div class="actions" id="controls"></div></div>
+<div id="term" tabindex="-1"><div id="welcome"></div><div id="history" role="log" aria-live="polite"></div><form id="prompt"><span id="prefix"></span><input id="in" placeholder=" " aria-label="Команда терминала" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="90" inputmode="text" enterkeyhint="send"><button id="send" title="Выполнить" aria-label="Выполнить"></button></form></div>
+<div id="app" hidden></div></div><div id="menu" hidden></div></div>
+<div class="tray"><button id="start" aria-label="Приложения" title="Приложения"></button><div class="row" id="dock"></div><div class="ticker"><button id="network" aria-label="Сеть"></button><time id="clock"></time></div></div>
+</section>
+<aside id="side"><div class="intro"><div class="row between"><h1>Удаление вируса</h1><span class="tag" id="count"></span></div><div id="progress"></div><div id="phases"></div></div>
+<div id="work"><div id="task" aria-live="polite"></div><div id="hint"></div></div></aside>
+<section id="ref" hidden><div class="row between"><h1>Справочник команд</h1><button class="pill" onclick="practice()">К заданию</button></div><p>Команды работают только в Adele OS. Выберите команду, чтобы вставить её в терминал. Замените текст в угловых скобках нужным значением.</p><input type="search" id="filter" placeholder="Найти команду или действие" aria-label="Найти команду"><div id="catalog"></div></section>
+</main><dialog id="modal" aria-labelledby="modalHeading"></dialog>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const paths={
+chat:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4 M8 12h.1 M12 12h.1 M16 12h.1',
+link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19',
+help:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1 M12 17h.1',
+moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',check:'M4 12l5 5L20 6',next:'M9 6l6 6-6 6',close:'M6 6l12 12M6 18L18 6',
+bank:'M2 9h20L12 3 2 9Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20',
+gift:'M3 9h18v4H3z M5 13v8h14v-8M12 9v12 M12 9C-1 8 7-4 12 9c5-13 13-1 0 0',
+box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 4l9 5',
+head:'M3 15v-4a9 9 0 0 1 18 0v5q0 5-6 5h-3 M3 12h4v6H5q-2 0-2-2z M21 12h-4v6h3',
+shield:'M12 2l9 4v6q-1 7-9 10Q4 19 3 12V6z M8 12l3 3 5-6',
+bulb:'M9 17c0-3-4-4-4-8a7 7 0 1 1 14 0c0 4-4 5-4 8z M10 21h4',
+reset:'M3 4v6h6 M3 10a9 9 0 1 1 2 8', user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7',
+book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14', arrow:'M4 12h16m-6-6 6 6-6 6'
+};
+const ic=(k,n=18)=>'<svg class="i" aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+
+Object.assign(paths,{
+monitor:'M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2M12 17v4M7 21h10',
+terminal:'M5 6l6 6-6 6M13 18h6',max:'M4 4h16v16H4z',min:'M4 12h16',expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',shrink:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
+wifi:'M2 8q10-8 20 0M5 12q7-6 14 0M8.5 15.5q3.5-3 7 0M12 19h.1',off:'M2 2l20 20M2 8l3-2m4-1q7-1 13 3M5 12l4-2m5 0 5 2M8 16q3-3 7-1M12 19h.1',
+folder:'M2 7V5q0-2 2-2h5l3 3h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2zM2 10h20',chart:'M2 12h5l3-8 4 16 3-8h5',
+file:'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6',
+scan:'M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M3 12h5l2-4 4 8 2-4h5',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',
+trash:'M3 6h18M9 6V3h6v3m-10 0 1 14q0 1 2 1h8q2 0 2-1l1-14M10 10v7m4-7v7',
+enter:'M20 5v8q0 2-2 2H4m5-5-5 5 5 5',down:'M6 9l6 6 6-6',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+copy:'M9 9h12v12H9zM15 5V3H3v12h2',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5'
+});
+const apps=['Терминал','Файлы','Процессы','Защита','Журнал'], glyphs=['terminal','folder','chart','shield','file'];
+function art(i){
+const c=[['#444958','#14161d'],['#91deff','#3184ed'],['#c7abff','#8250e2'],['#84f2be','#13aa76'],['#fffefa','#f4e8d1']][i];
+return '<svg class="art" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="g'+i+'" x2="0" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'+[
+'<rect x="3" y="5" width="46" height="42" rx="10" stroke="#cbcfe2" fill="url(#g0)"/><path d="M14 17l9 9-9 9m12 0h11" stroke="white" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+'<path d="M2 13q0-6 6-6h13l6 6h17q5 0 5 6v20H2Z" fill="#2472d7"/><rect x="6" y="15" width="39" height="20" rx="3" fill="white"/><rect x="2" y="18" width="48" height="27" rx="5" fill="url(#g1)" stroke="#bce9ff"/>',
+'<rect x="4" y="4" width="44" height="44" rx="12" stroke="#e1d5ff" fill="url(#g2)"/><path d="M10 27h8l5-13 6 24 5-13h8" stroke="white" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>',
+'<path d="M26 3Q36 9 46 10V24Q45 40 26 49Q7 40 6 24V10Q16 9 26 3Z" fill="url(#g3)" stroke="#dcffef" stroke-width="2"/><path d="M26 6v40q17-9 17-22V12Z" fill="#00866e" opacity=".22"/><path d="M17 25l6 6 12-13" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>',
+'<rect x="9" y="5" width="37" height="43" rx="6" fill="#e58e42"/><rect x="8" y="3" width="36" height="43" rx="5" fill="url(#g4)"/><path stroke="#eab559" stroke-width="4" d="M15 3v43"/><path d="M21 15h16m-16 7h15m-15 7h12" stroke="#9d8a76" stroke-linecap="round" stroke-width="2"/>'
+][i]+'</svg>'}
+const bug='<svg id="bug" viewBox="0 0 23 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fa737b" d="M5 1h2v2H5zm11 0h2v2h-2zM7 3h2v2H7zm7 0h2v2h-2zM5 5h13v2h2v2h2v7h-3v-4h-1v5H5v-5H4v4H1V9h2V7h2zM5 17v2H2v-2zm13 0h3v2h-3z"/><path fill="#ff9a91" d="M5 5h13v2H5zM3 7h2v2H3z"/><path fill="#d74e68" d="M5 15h13v2H5z"/><path fill="#191a24" d="M6 8h2v1h2v3H6zm11 0h-2v1h-2v3h4zM9 14h5v2H9z"/><path fill="#fff" d="M6 10h1v1H6zm10 0h1v1h-1z"/></svg>';
+const phases=[
+ ['Диагностика','scan','#bdccff'],
+ ['Поиск вируса','search','#ffdbb6'],
+ ['Изоляция угрозы','shield','#d9c6fb'],
+ ['Очистка системы','trash','#ffc6d1'],
+ ['Восстановление','reset','#b8edcf']
+];
+const lessons=[
+ ['status','Проверьте состояние ПК','Введите команду в терминале и нажмите Enter. Обратите внимание на загрузку процессора и предупреждения.','Нажмите на строку с командой, чтобы вставить её. ЦП — центральный процессор.','Защита подала сигнал. Загрузка ЦП достигла 94 %. Сама по себе высокая нагрузка ещё не доказывает заражение.','Показать состояние ПК'],
+ ['net off','Отключите сеть','Изолируйте учебный компьютер от сети, чтобы ограничить распространение угрозы.','Слово off означает «выключить». Значок сети внизу изменится.','Сеть отключена. Учебный ПК больше не может передать угрозу по сети.','Отключить учебный ПК от сети'],
+ ['notify teacher','Сообщите учителю','Зарегистрируйте инцидент. В тренажёре роль учителя выполняет программа.','В реальной ситуации сразу позовите учителя. Здесь сообщение никуда не отправляется.','Учитель в симуляторе принял заявку и разрешил продолжить.','Создать учебную заявку'],
+ ['log','Изучите события','Посмотрите, что произошло перед предупреждением защиты. Запомните название запущенного файла.','События идут по времени. Ищите строку «Запуск» после распаковки архива.','Из архива Фото.zip запущен Фото.jpg.run. Последнее расширение указывает на программу.','Открыть журнал событий'],
+ ['files downloads','Проверьте загрузки','Найдите архив, настоящую фотографию и программу с похожим именем. Запишите их коды.','Сравните последние расширения .jpg и .run. Имена могут выглядеть обманчиво.','F1 — снимок, F2 — исходный архив, F3 — запущенная программа.','Показать файлы в загрузках'],
+ ['processes','Найдите процесс','Посмотрите список программ. Сравните их имена с записью о запуске в журнале. Какой PID у подозрительного процесса?','PID — числовой идентификатор работающей программы. У каждого процесса он свой.','Фото.jpg.run работает с PID 418. Не выбирайте процесс только по нагрузке.','Показать процессы и их PID'],
+ ['inspect 418','Уточните источник','После inspect впишите PID, найденный в списке процессов. Проверьте путь, код файла и издателя.','У Фото.jpg.run номер 418. Отсутствие подписи требует проверки, но не доказывает заражение.','Путь ведёт к F3 в загрузках. У программы нет проверенной подписи.','Узнать свойства процесса','inspect <PID>'],
+ ['scan 418','Подтвердите угрозу','Проверьте подозрительный процесс антивирусом. Допишите его PID. Дождитесь вердикта перед остановкой.','Проверьте тот же PID, который вы изучили на предыдущем шаге.','Антивирус подтвердил учебную угрозу PixelBug в процессе 418.','Проверить процесс антивирусом','scan <PID>'],
+ ['stop 418','Остановите процесс','Завершите только тот процесс, для которого антивирус подтвердил угрозу.','После stop укажите номер процесса, а не код файла.','Процесс остановлен, нагрузка снизилась. Файл всё ещё на диске.','Остановить подтверждённый процесс','stop <PID>'],
+ ['quarantine F3','Изолируйте программу','Поместите исполняемый файл в карантин. Используйте код файла из результата проверки.','Карантин блокирует запуск программы и сохраняет объект для разбора. Нужен код F3.','F3 в карантине. Фотография осталась на месте.','Изолировать подтверждённый файл','quarantine <код>'],
+ ['startup','Проверьте автозагрузку','Выведите список программ, которые запускаются при входе в систему. Найдите запись, связанную с обнаруженным файлом.','Сопоставьте имя и код F3 со строкой в списке автозагрузки.','Запись A2 ссылается на F3. Остальные записи относятся к штатным программам.','Показать автозагрузку'],
+ ['disable A2','Отключите лишнюю запись','Укажите код записи автозагрузки, связанной с вирусом. Системные записи оставьте включёнными.','Здесь нужен код записи A2, а не файла F3.','Автозапуск A2 отключён. Защита и другие компоненты работают.','Отключить опасную запись','disable <код>'],
+ ['scan full','Проверьте весь диск','Выполните полную проверку. В загрузках мог остаться источник заражения.','Полная проверка ищет угрозы и внутри архивов. Запомните код найденного объекта.','В архиве F2 обнаружена копия угрозы. Изолированный F3 не учитывается как активная угроза.','Запустить полную проверку'],
+ ['quarantine F2','Изолируйте источник','Отправьте в карантин архив, выявленный полной проверкой. Не трогайте фотографию.','После quarantine введите код архива Фото.zip.','В карантине два объекта. Оба недоступны для запуска.','Изолировать источник','quarantine <код>'],
+ ['vault','Сверьте карантин','Просмотрите содержимое карантина. У обоих объектов должен быть вердикт «Угроза подтверждена».','Коды F2 и F3 должны быть в списке, F1 — отсутствовать.','В списке только подтверждённые объекты F2 и F3. Учитель разрешил учебное удаление.','Просмотреть карантин'],
+ ['remove confirmed','Удалите заражённые файлы','По разрешению виртуального учителя удалите из карантина только подтверждённые угрозы.','В этом упражнении команду можно выполнить лишь после сверки карантина.','Удалены F2 и F3. Работы ученика и настоящая фотография сохранены.','Удалить подтверждённые угрозы из карантина'],
+ ['reboot','Перезапустите ПК','Перезагрузите виртуальную систему, чтобы проверить, не вернётся ли угроза при входе.','Перезапуск затронет только учебный рабочий стол. Сеть останется отключённой.','После перезагрузки подозрительный процесс не возобновился.','Перезагрузить виртуальный ПК'],
+ ['scan full','Повторите проверку','Выполните полное сканирование после запуска. Сравните результат с первым сканированием.','Используйте ту же команду, что на шаге 13.','Проверка после перезагрузки не выявила угроз.','Повторить полную проверку'],
+ ['verify','Проверьте целостность','Сверьте работу защиты и сохранность учебных файлов с контрольной копией. Получите разрешение на подключение.','Чистый результат проверки важен, но нужно убедиться и в сохранности данных.','Защита включена, файлы совпали с эталоном. Виртуальный учитель разрешил подключение.','Сверить файлы и состояние защиты'],
+ ['net on','Верните ПК в сеть','Разрешение получено. Подключите учебный компьютер обратно и изучите итоговый отчёт.','Слово on означает «включить». На реальном школьном ПК решение принимает ответственный специалист.','Учебный компьютер подключён. Угроза устранена, сохранность данных проверена.','Подключиться к учебной сети']
+];
+function landscape(){
+ const cv=$('scene'), r=cv.getBoundingClientRect();if(!r.width)return;
+ const W=cv.width=Math.round(Math.max(320,r.width/2)),H=cv.height=Math.round(Math.max(220,r.height/2)),g=cv.getContext('2d');
+ let seed=32764; const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), s=Math.sin, floor=Math.floor;
+ function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(floor(x),floor(y),Math.ceil(w),Math.ceil(h))}
+ function gradient(y,h,cols){let gr=g.createLinearGradient(0,y,0,y+h);cols.forEach((v,i)=>gr.addColorStop(i/(cols.length-1),v));box(0,y,W,h,gr)}
+ let horizon=floor(H*.704),sun=floor(W*(innerWidth>1150?.918:.936)),sy=floor(H*.34),rad=floor(Math.min(W*(innerWidth>1150?.051:.040),H*.071));
+ gradient(0,horizon,['#777ee2','#afabfa','#edb6e2','#ffc9b1','#ffdfa0']);
+ const glow=g.createRadialGradient(sun,sy,0,sun,sy,H*.57);glow.addColorStop(0,'#ffec9ef5');glow.addColorStop(.47,'#ffa59666');glow.addColorStop(1,'#ffb3ba00');box(0,0,W,horizon,glow);
+ for(let i=0;i<65;i++){let x=rand()*W,y=rand()*H*.24;box(x,y,1,1,'#fff9');if(i%14===0){box(x-1,y,3,1,'#fffa');box(x,y-1,1,3,'#fffa')}}
+ for(let y=-rad;y<=rad;y++){let d=Math.round(Math.sqrt(rad*rad-y*y));box(sun-d,sy+y,d*2,1,'#fff8cd')}
+ function cloud(x,y,w,h,col,top){
+  let parts=Array.from({length:11},()=>[rand()*.9,.05+rand()*.16,.23+rand()*.77]);
+  for(let a=0;a<w;a++){let u=a/w,dy=0;for(let [pos,size,v] of parts)dy=Math.max(dy,Math.sqrt(Math.max(0,1-((u-pos)/size)**2))*v);
+  let b=floor(h*dy*Math.sin(u*3.14)**.5);if(b>0){box(x+a,y-b,1,b,col);box(x+a,y-b,1,Math.min(b,1+h*.09),top)}}
+  for(let i=0;i<5;i++)box(x+(rand()-.16)*w,y+rand()*4,rand()*w*.5,1,top)
+ }
+ cloud(-.08*W,H*.29,W*.46,H*.17,'#e1b8ef','#ffd6e1');cloud(W*.17,H*.19,W*.32,H*.08,'#d7b6f1','#fbd3f4');
+ cloud(W*.49,H*.25,W*.31,H*.075,'#f9b9cf','#ffdcda');cloud(W*.84,H*.18,W*.3,H*.135,'#ebaed1','#ffd2d3');
+ cloud(W*.89,H*.40,W*.18,H*.057,'#ffb59c','#ffe0b6');
+ for(let i=0;i<37;i++)box(rand()*W,(.32+rand()*.17)*H,rand()*W*.14,1,'#ffe0c38c');
+ function pine(x,y,h,c){
+  if(h<4){box(x,y-h,1,h,c);return}
+  box(x,y-h,Math.max(1,h/55),h,c);
+  let k=.07+rand()*.11;
+  for(let i=2;i<h*.92;i++){let w=(i*k*(.36+((i%(h*.145))/(h*.145))*.64)),l=w*(.6+rand()*.55);box(x-l,y-h+i,1+l+w*(.55+rand()*.65),1,c)}
+ }
+ function ridge(points,col,rough,trees){
+  let j=0,noise=0;
+  for(let x=0;x<W;x++){let u=x/W;while(u>points[j+1][0])j++;
+   let [a,b]=points[j],[aa,bb]=points[j+1];noise=.84*noise+(rand()-.5)*rough;
+   let y=floor((b+(bb-b)*(u-a)/(aa-a))*H+noise+rough*(s(x*.15)+s(x*.052)));
+   box(x,y,1,horizon-y,col);
+   if(trees&&rand()<.52)pine(x,y+2,rand()*trees*H*(.4+Math.abs(u-.69)),col)
+  }
+ }
+ ridge([[0,.39],[.11,.47],[.16,.45],[.24,.5],[.38,.34],[.54,.46],[.63,.43],[.72,.52],[.8,.47],[.84,.51],[.94,.42],[1,.49]],'#d288b4',1.25);
+ ridge([[0,.42],[.15,.53],[.26,.49],[.42,.58],[.62,.49],[.76,.58],[.85,.54],[.9,.55],[1,.48]],'#a474b2',1.25);
+ ridge([[0,.49],[.23,.58],[.39,.53],[.63,.63],[.78,.59],[.85,.62],[1,.52]],'#7962ab',.95,.022);
+ ridge([[0,.51],[.18,.62],[.32,.59],[.5,.67],[.75,.69],[.85,.645],[1,.57]],'#5a5197',.65,.045);
+ ridge([[0,.58],[.18,.675],[.35,.67],[.48,.711],[.81,.699],[.93,.665],[1,.62]],'#393979',.45,.055);
+ gradient(horizon,H-horizon,['#ffb6ab','#c989c6','#7a6bb9','#43448a']);
+ for(let i=0;i<W*1.6;i++){let y=rand(),x=rand()*W;box(x,horizon+y*H*.3,rand()*W*.08+1,1,rand()<.5?'#ffe6c64f':'#7456ac44')}
+ for(let i=0;i<175;i++){let y=rand()**1.65,w=rand()*(3+y*17);box(sun+(rand()+rand()-1)*(rad*1.2+y*32)-w/2,horizon+y*.26*H,w,1,rand()<.5?'#fff5b4ab':'#ffd691bf')}
+ function bank(side,n,start,bend,col,height){
+  for(let i=0;i<n*W;i++){
+   let t=i/(n*W),x=side?W-i-1:i,y=(start+bend*t+.006*s(i*.1))*H;
+   box(x,y,1,H-y,col);
+   if(rand()<.43)pine(x,y+2,(.2+rand()**2)*H*height*(1-t),col)
+  }
+ }
+ bank(0,.52,.70,.27,'#272966',.29);bank(1,.27,.68,.27,'#30306a',.19);
+ bank(0,.83,.76,.32,'#171c4f',.38);bank(1,.48,.77,.31,'#1c1e52',.41);
+ for(let i=0;i<19;i++){let side=rand()<.5,x=rand()**2*.18;pine((side?x:1-x)*W,H*1.04,H*(.22+rand()*.41)*(1-x*3.8),'#141747')}
+ for(let i=0;i<W*.44;i++){let x=rand()*W,y=rand()*H*.22+H*.78;if(y/H>.83+Math.min(x/W,1-x/W)*.48)box(x,y,1+rand(),1,rand()<.15?'#ffbf90':'#6c63bc')}
+ for(let [x,y] of [[.785,.21],[.814,.18],[.823,.23],[.882,.249],[.908,.218]]){
+  for(let j=-3;j<=3;j++)box(x*W+j,y*H+Math.max(0,2-Math.abs(j)),1,1,'#59467a')}
+}
+new ResizeObserver(landscape).observe($('desk'));
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const key='adele-pixelbug-v1';
+let n=0,historyRows=[],attempts=0,hints=[],dark=false,app=0,opened=new Set([0]),past=[],pos=0;
+try{let v=JSON.parse(localStorage.getItem(key));if(v&&Number.isInteger(v.n)&&v.n>=0&&v.n<=20&&Array.isArray(v.rows)){n=v.n;historyRows=v.rows.filter(r=>Array.isArray(r)&&typeof r[3]!=="string");attempts=v.attempts;hints=v.hints;dark=v.dark}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify({n,rows:historyRows.slice(-65),attempts,hints,dark}))}catch{}}
+const online=()=>n<2||n===20, running=()=>n<9, quarantined=id=>n<16&&n>=(id==='F2'?14:10);
+const phase=()=>Math.min(4,Math.floor(n/4)), syntax=t=>t[6]||t[0], pre=t=>syntax(t).split('<')[0];
+const btn=(label,icon,call,cls='square',size=18)=>'<button class="'+cls+'" title="'+label+'" aria-label="'+label+'" onclick="'+call+'">'+ic(icon,size)+'</button>';
+function modal(title,html){
+ $('modal').innerHTML='<div class="row between heading"><h2 id="modalHeading">'+title+'</h2>'+btn('Закрыть','close','closeModal()')+'</div>'+html;
+ $('modal').showModal()
+}
+function closeModal(){$('modal').close()}
+function help(){modal('Как пройти практикум','<p>На учебном ПК появилась подозрительная программа. Ваша задача — найти её, удалить и убедиться, что файлы ученика целы.</p><ol class="list">'+[
+ 'Читайте текущее задание. Нажмите на строку с командой или наберите её латиницей в терминале. Нажмите Enter.',
+ 'Вместо &lt;PID&gt; или &lt;код&gt; подставьте значение из результатов. Стрелки ↑ и ↓ возвращают ранее введённые команды.',
+ 'Открывайте приложения на рабочем столе одним нажатием. Вернуться к вводу можно по значку терминала. Описание команд есть в справочнике.',
+ 'Команда help показывает справку, clear очищает экран. Ход работы сохраняется в этом браузере, если доступно локальное хранилище.'
+ ].map((x,i)=>'<li><span class="tag">'+(i+1)+'</span>'+x+'</li>').join('')+'</ol><div id="report">Все команды вымышлены и действуют только в этом окне. При настоящем заражении прекратите работу и сразу позовите учителя.</div>')}
+function reset(){modal('Начать заново?','<p>Прогресс и история команд этого практикума будут удалены. Учебный ПК вернётся к первому шагу.</p><div class="actions"><button class="pill" onclick="closeModal()">Отмена</button><button class="solid" onclick="restart()">Начать заново</button></div>')}
+function restart(){n=attempts=pos=0;hints=[];historyRows=[];past=[];opened.clear();$('in').value='';$('win').classList.remove('max');$('win').removeAttribute('style');closeModal();practice();openApp(0);refresh();save()}
+function theme(toggle=false){if(toggle)dark=!dark;document.documentElement.dataset.theme=dark?'dark':'light';
+ $('tools').innerHTML='<button class="pill" onclick="help()" aria-label="Как пройти">'+ic('help')+'<span class="helptext">Как пройти</span></button>'+btn('Начать заново','reset','reset()')+btn('Сменить тему',dark?'sun':'moon','theme(true)');if(toggle)save()}
+function practice(ref=false){
+ $('pc').hidden=$('side').hidden=ref;$('ref').hidden=!ref;
+ $('nav').innerHTML=['Практикум','Справочник'].map((x,i)=>'<button class="'+(!!i===ref?'active':'')+'" onclick="practice('+!!i+')">'+ic(i?'book':'monitor')+x+'</button>').join('');
+ if(ref){catalog();$('filter').focus()}
+}
+function catalog(){
+ let seen=new Set(),html='';
+ for(let t of [...lessons,['help','','','','','Напомнить текущую задачу'],['clear','','','','','Очистить экран терминала']]){
+ let c=syntax(t);if(seen.has(c)||!(c+' '+t[5]).toLowerCase().includes($('filter').value.trim().toLowerCase()))continue;seen.add(c);
+ html+='<button onclick="insert(\''+pre(t)+'\')"><span><code>'+esc(c)+'</code><small>'+t[5]+'</small></span>'+ic('enter')+'</button>'
+ }
+ $('catalog').innerHTML=html||'Команда не найдена. Попробуйте другое слово.'
+}
+$('filter').oninput=catalog;
+function phaseInfo(i){modal(phases[i][0],'<ol class="list">'+lessons.slice(i*4,i*4+4).map((t,j)=>{const a=i*4+j;return '<li><span class="tag '+(a<n?'good':a===n?'blue':'')+'">'+(a<n?ic('check',15):a+1)+'</span><div><b>'+t[1]+'</b><p>'+(a<n?t[4]:t[2])+'</p></div></li>'}).join('')+'</ol>')}
+function panel(){
+ $('count').textContent=n+' из 20';
+ $('progress').innerHTML=lessons.map((t,i)=>'<i class="'+(i<n?'done':'')+'"></i>').join('');
+ $('phases').innerHTML=phases.map(([name,icon,color],i)=>'<button class="phase '+(phase()===i&&n<20?'on':'')+'" onclick="phaseInfo('+i+')" title="'+name+'" aria-label="'+name+'"><span class="pic" style="background:'+color+'">'+ic(icon,20)+'</span><span class="name">'+name+'</span><small>'+(n>=4*i+4?ic('check',17):Math.max(0,n-i*4)+' / 4')+'</small>'+ic('next',15)+'</button>').join('');
+ $('side').scrollTop=0;
+ if(n===20){$('task').innerHTML='<span class="tag good">'+ic('check')+'Практикум завершён</span><h2>Вирус удалён</h2><p>Два объекта удалены. Файлы ученика сохранены, защита работает.</p><button class="solid" style="margin-top:16px;width:100%" onclick="report()">Итоговый отчёт</button>';$('hint').innerHTML='<button onclick="reset()">'+ic('reset')+'Начать заново</button>';return}
+ let t=lessons[n];
+ $('task').innerHTML='<div class="step"><span class="dot"></span>Шаг '+(n+1)+' из 20</div><h2>'+t[1]+'</h2><p>'+t[2]+'</p><button class="insert" title="Вставить в терминал" onclick="insert(pre(lessons[n]))">'+ic('terminal',17)+'<code>'+esc(syntax(t))+'</code>'+ic('copy',17)+'</button>';
+ $('hint').innerHTML='<button onclick="hint()" aria-expanded="false">'+ic('bulb',18)+'Подсказка'+ic('down',16)+'</button><p hidden>'+t[3]+'<br>Команда <code>'+t[0]+'</code></p>';
+}
+function hint(){const p=$('hint').lastElementChild;p.hidden=!p.hidden;$('hint').firstElementChild.setAttribute('aria-expanded',!p.hidden);if(!p.hidden){if(!hints.includes(n))hints.push(n);save();if(innerWidth>870&&innerHeight>635)$('side').scrollTop=$('side').scrollHeight;else p.scrollIntoView({block:'nearest'})}}
+function insert(value){if(!$('ref').hidden)practice();openApp(0);$('in').value=value;focusInput()}
+function focusInput(){$('in').focus({preventScroll:true});$('term').scrollTop=$('term').scrollHeight;if(innerWidth<=870)$('in').scrollIntoView({block:'nearest'})}
+function report(){
+ modal('Итоговый отчёт','<span class="tag good">'+ic('shield')+'PC-07 · Угроз нет</span><p>Выполнены все 20 шагов. В архиве Фото.zip была программа Фото.jpg.run. Часть имени «.jpg» маскировала программу под фотографию.</p><div id="report">Остановлен процесс 418. Запись A2 отключена. Архив и программа удалены. После перезагрузки проверка не нашла угроз. Фотография и учебные работы целы.<br><br>Шагов с подсказкой — '+hints.length+'<br>Попыток с ошибкой — '+attempts+'</div><p><b>Для обсуждения</b><br>Почему остановки процесса недостаточно? Как отличить фотографию от программы с похожим именем?</p><button class="solid" onclick="downloadReport()">'+ic('download')+'Скачать отчёт</button>')
+}
+function downloadReport(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Adele Labs — Удаление вируса / PC-07\n'+new Date().toLocaleString('ru')+'\n20 из 20 шагов\n'+$('report').innerText+'\n\n'+lessons.map((t,i)=>(i+1)+'. '+t[1]+' — '+t[0]+'\n'+t[4]).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='PC-07-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+const dataFiles=()=>[['F1','Фото.jpg','Снимок · 2 МБ'],['F2','Фото.zip','Архив · 4 МБ'],['F3','Фото.jpg.run','Программа · 3 МБ'],['F4','Задачи.pdf','Документ · 87 КБ']].filter(([id])=>!['F2','F3'].includes(id)||n<16&&!quarantined(id));
+function procs(){let a=[['101','Система','4 %'],['226','Защита','3 %'],['311','Редактор','2 %']];if(running())a.push(['418','Фото.jpg.run','85 %']);return a}
+function events(){return [['09:10','Сохранён архив Фото.zip'],['09:11','Архив распакован'],['09:12','Запуск Фото.jpg.run'],['09:13','Сигнал защиты']].concat(lessons.slice(0,n).map((t,i)=>['Шаг '+(i+1),t[1],t[0]]))}
+function condition(){return n===20?'Система защищена':n>=18?'Угроз нет':n>=16?'Нужна проверка':n>=14?'Угрозы изолированы':n>=10?'Файл в карантине':n>=9?'Процесс остановлен':'Обнаружена угроза'}
+function state(){
+ $('state').className='tag '+(n>=18?'good':n>=9?'blue':'bad');$('state').innerHTML='<span class="dot"></span>'+condition();
+ $('network').innerHTML=ic(online()?'wifi':'off',19);$('network').title=online()?'Сеть подключена':'Сеть отключена'
+}
+function appView(){
+ let title,items,desc;
+ if(app===1){title='Загрузки';items=dataFiles();desc='Виртуальные файлы доступны только для просмотра.'}
+ if(app===2){title='Процессы · ЦП '+(running()?94:9)+' %';items=procs();desc='Слева указан PID, справа — доля процессорного времени.'}
+ if(app===3){title=condition();items=[['shield','Защита','Включена'],[online()?'wifi':'off','Сеть',online()?'Подключена':'Отключена'],['box','Карантин',n>=16||n<10?'Пусто':n<14?'F3':'F3, F2'],['file','Последняя полная проверка',n<13?'Не проводилась':n<18?'Найден архив F2':'Угроз нет']];desc=n<8?'Проверьте сигнал защиты через терминал.':'PixelBug · '+(n<16?'Обнаружен':'Удалён')}
+ if(app===4){title='События PC-07';items=events().reverse();desc='Сначала показаны последние события.'}
+ $('app').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>'+items.map(([a,b,c])=>'<div class="appLine"><span class="tag">'+(app===3?ic(a):a)+'</span><b>'+b+'</b><small>'+(c||'')+'</small></div>').join('');$('app').scrollTop=0
+}
+function dock(){
+ [...$('dock').children].forEach((el,i)=>{el.className=app===i&&!$('win').hidden?'opened':opened.has(i)?'sleep':''})
+}
+function openApp(i){
+ $('menu').hidden=true;$('win').hidden=false;app=i;opened.add(i);$('win').classList.toggle('console',!i);$('term').hidden=!!i;$('app').hidden=!i;
+ $('wname').textContent=apps[i];$('wicon').innerHTML=ic(glyphs[i],18);
+ if(i)appView();else focusInput();dock()
+}
+function hideWin(close=false){if(close){opened.delete(app);if(opened.size){openApp([...opened].pop());return}}$('win').hidden=true;dock()}
+function maximize(){$('win').classList.toggle('max');if(!app)focusInput()}
+const desk=$('desk'),win=$('win');
+function wide(){
+ let big=$('pc').classList.toggle('big');$('wide').innerHTML=ic(big?'shrink':'expand');$('wide').title=big?'Свернуть рабочий стол':'Развернуть рабочий стол';$('wide').setAttribute('aria-label',$('wide').title);if(!big)$('pc').scrollIntoView({block:'nearest'})
+}
+$('wide').onclick=wide;$('wide').innerHTML=ic('expand');$('monitor').innerHTML=ic('monitor',20);$('send').innerHTML=ic('enter',16);
+$('controls').innerHTML=btn('Свернуть','min','hideWin()','',16)+btn('Изменить размер','max','maximize()','',14)+btn('Закрыть','close','hideWin(true)','',17);
+$('start').innerHTML=document.querySelector('.mk').outerHTML+'<span>Adele OS</span>';
+$('start').onclick=()=>$('menu').hidden=!$('menu').hidden;
+$('network').onclick=()=>openApp(3);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#start'))$('menu').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open){if(!$('menu').hidden)$('menu').hidden=true;else if(win.classList.contains('max'))maximize();else if($('pc').classList.contains('big'))wide();else if(app)openApp(0)}});
+for(let i=0;i<apps.length;i++){
+ for(const id of ['shortcuts','dock','menu']){
+ const b=document.createElement('button');b.innerHTML=art(i)+(id==='dock'?'':apps[i]);b.setAttribute('aria-label',apps[i]);b.title=apps[i];if(id==='shortcuts')b.className='shortcut';b.onclick=()=>id==='dock'&&app===i&&!win.hidden?hideWin():openApp(i);$(id).append(b)
+ }}
+function clock(){$('clock').textContent=new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,10000);
+let drag=null;
+$('title').onpointerdown=e=>{
+ if(e.target.closest('button')||win.classList.contains('max')||e.button!==0)return;const b=win.getBoundingClientRect();drag=[e.clientX-b.left,e.clientY-b.top];$('title').setPointerCapture(e.pointerId)
+};
+$('title').onpointermove=e=>{if(!drag)return;
+ const b=desk.getBoundingClientRect(),x=Math.max(0,Math.min(b.width-win.offsetWidth,e.clientX-b.left-drag[0])),y=Math.max(0,Math.min(b.height-win.offsetHeight,e.clientY-b.top-drag[1]));win.style.left=x+win.offsetWidth/2+'px';win.style.top=y+win.offsetHeight/2+'px'
+};
+$('title').onlostpointercapture=()=>drag=null;
+$('title').ondblclick=e=>{if(!e.target.closest('button'))maximize()};
+new ResizeObserver(()=>{win.removeAttribute('style')}).observe(desk);
+const fmt=rows=>rows.map(r=>r.join('   ')).join('\n');
+function result(c){
+ if(c==='status')return 'ЦП: '+(running()?94:9)+' %   Сеть: '+(online()?'подключена':'отключена')+'\nЗащита включена · '+condition();
+ if(c==='processes')return 'PID   Программа      ЦП\n'+fmt(procs().map(([pid,name,cpu])=>[pid,name.padEnd(12),cpu]));
+ if(c==='log')return fmt(events().slice(0,4));
+ if(c==='files downloads')return fmt(dataFiles());
+ if(c==='startup')return 'A1   Защита            вкл.\nA2   Фото.jpg.run (F3) '+(n>=12?'откл.':'вкл.')+'\nA3   Аудио             вкл.';
+ if(c==='vault')return n<10||n>=16?'Карантин пуст.':'F3   Фото.jpg.run   Угроза подтверждена'+(n>=14?'\nF2   Фото.zip       Угроза подтверждена\nУчитель разрешил удалить оба объекта.':'');
+ if(c==='inspect 418')return 'PID 418 → Загрузки/Фото.jpg.run · F3\nИздатель неизвестен. Подпись отсутствует.';
+ if(c==='scan 418')return 'PixelBug обнаружен · PID 418 · файл F3\nВердикт антивируса: угроза подтверждена.';
+ if(c==='scan full')return n<14?'Проверено 1 248 объектов.\nУгроза в архиве: F2 · Фото.zip · PixelBug.':'Проверено 1 247 объектов. Угроз нет.';
+ return lessons[n][4]
+}
+function accept(raw){
+ const c=raw.toLowerCase().trim().replace(/\s+/g,' ');if(!c)return;
+ past.push(raw);pos=past.length;$('in').value='';
+ if(c==='clear'){historyRows=[['','','clear']];save();drawTerm();return}
+ let t=lessons[n], ok=t&&c===t[0].toLowerCase(), text='',type='';
+ if(ok){
+ text=result(c);type='ok';n++;
+ if(n===1)text+='\nОграничьте доступ к сети.';
+ if(n===2)text='Сеть отключена. Учебный ПК изолирован.';
+ if(n===3)text='Заявка № 07 принята. Учитель разрешил диагностику.';
+ if(n===9)text='Процесс 418 остановлен. ЦП: 9 %.\nФайл F3 остаётся на диске.';
+ if(n===17)text='Adele OS запущена заново. Сеть отключена.';
+ if(n===19)text='Файлы совпадают с эталоном. Защита работает.\nУчитель разрешил подключиться к сети.';
+ }else if(c==='help')text=t?'Шаг '+(n+1)+'. '+t[1]+'\n'+t[2]+'\nКоманда: '+syntax(t):'Практикум завершён. Откройте итоговый отчёт.';
+ else if(['status','log','processes','files downloads','startup','vault'].includes(c)||running()&&c==='inspect 418'||n>=8&&running()&&c==='scan 418'||n>=13&&c==='scan full')text=result(c);
+ else if(/^(inspect|scan) (101|226|311)$/.test(c))text='Штатный процесс, подпись проверена. Сравните имя программы с журналом.';
+ else if(!t)text='Практикум завершён. Доступны команды просмотра.';
+ else{
+ type='error';attempts++;
+ if(/[а-яё]/i.test(c))text='Проверьте раскладку. Используйте латинские буквы.';
+ else if(c.includes('<')||c.includes('>'))text='Замените скобки и текст внутри них на значение из вывода.';
+ else if(c==='net on')text='Сеть нельзя подключить до проверки и разрешения учителя.';
+ else if(c==='remove confirmed')text='Сначала проверьте карантин и получите разрешение учителя.';
+ else if(/^stop (101|226|311)$/.test(c)||/^disable a[13]$/.test(c))text='Это штатный компонент. Сравните данные с результатом проверки.';
+ else if(/^quarantine f[14]$/.test(c))text='Для этого файла нет подтверждения угрозы. Он оставлен на месте.';
+ else if(lessons.some(l=>c===l[0].toLowerCase()))text='Сейчас нужен другой шаг. '+t[1]+'.';
+ else if(t[6]&&c.split(' ')[0]===t[0].split(' ')[0])text='Сверьте '+(t[6].includes('PID')?'PID процесса':'код объекта')+' с выводом предыдущих команд.';
+ else text='Команда не распознана. Введите help или откройте справочник.'
+ }
+ historyRows.push([raw,text,type,n]);historyRows=historyRows.slice(-65);save();drawTerm();
+ if(ok){state();panel();if(n===20)report()}
+}
+const prefix='<b class="mint">student@pc-07</b><span class="dim">:</span><b class="violet">~</b>$';
+$('prefix').innerHTML=prefix;
+function drawTerm(){
+ $('welcome').innerHTML=historyRows.length&&historyRows[0][2]==='clear'?'':'<div class="dim">Adele OS 1.0 &nbsp;·&nbsp; Учебный терминал</div>'+(n===0?'<div class="notice">'+bug+'<div><strong>Обнаружена угроза!</strong><div>Подозрительная активность на PC-07.</div><div class="dim">Источник неизвестен.</div></div></div><p>Введите <b class="mint">status</b> для диагностики системы.</p>':'');
+ $('history').innerHTML=historyRows.map(([c,res,k,v])=>k==='clear'?'':'<div class="cmd">'+prefix+' '+esc(c)+'</div><div class="result '+(k==='error'?'coral':'')+'">'+esc(res)+'</div>'+(k==='ok'?'<div class="mint">✓ Шаг '+esc(v)+' из 20 выполнен</div>':'')).join('');
+ $('term').scrollTop=$('term').scrollHeight
+}
+$('term').onclick=e=>{if(!getSelection().toString()&&!e.target.closest('button,input'))focusInput()};
+$('prompt').onsubmit=e=>{e.preventDefault();accept($('in').value)};
+$('in').onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();pos=Math.min(past.length,Math.max(0,pos+(e.key==='ArrowUp'?-1:1)));$('in').value=past[pos]||''}};
+function refresh(){drawTerm();panel();state();dock()}
+theme();practice();refresh();$('wicon').innerHTML=ic('terminal',18);
+if(innerWidth>870)focusInput();
+</script></body></html>
