@@ -94,6 +94,25 @@ dialog .heading{margin-bottom:17px}dialog .tag{width:fit-content;margin-bottom:1
 @media(min-width:871px) and (max-height:705px){#progress{margin:8px 0}.phase{padding:4px 9px}.pic{height:27px;width:27px}#hint{padding-top:8px}#task{margin-top:10px;padding-top:10px}#task h2{font-size:17px}#task p{font-size:13px}}
 @media(min-width:871px){#hint p{background:var(--chip);padding:12px;border-radius:10px;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav button{white-space:nowrap;gap:7px;padding:9px 13px}
+nav .number{display:grid;place-items:center;background:var(--card);color:var(--tx);height:20px;min-width:20px;border-radius:6px;font-size:12px}
+nav .active .number{background:var(--btx);color:var(--btn)}
+.compactName{display:none}
+body[data-mission="1"] .notice strong{color:#ffcb78}
+body[data-mission="1"] #bug{filter:drop-shadow(0 0 11px #ffbd4125)}
+.project{margin-right:auto;overflow-wrap:anywhere;min-width:0;text-align:left;color:var(--accent);padding:5px}
+.project:hover{text-decoration:underline}
+.mars,.paper{padding:22px;border-radius:14px;background:var(--chip)}
+.mars{background:radial-gradient(circle at 87% 45%,#ffb17a 0,#e8744b 14%,#932c2e 23%,transparent 23.5%),linear-gradient(155deg,#292750,#15152b);color:white;min-height:180px;letter-spacing:.04em;font-size:12px}
+.mars h2{font-size:44px;margin:14px 0}
+.budget{border-collapse:collapse;width:100%;text-align:left}.budget td,.budget th{border:1px solid var(--bd);padding:9px}.budget th{background:var(--good)}
+#modal .nextTask{width:100%;margin-top:10px;padding:11px;background:var(--soft);color:var(--accent)}
+@media(max-width:1110px){header{padding-inline:13px}.helptext{display:none}#tools .pill{padding:10px}nav button{padding-inline:9px}}
+@media(max-width:905px){nav button{font-size:13px}.refLabel{display:none}#tools{gap:4px}header{gap:4px}}
+@media(min-width:751px) and (max-width:825px){.compactName{display:inline}.longName{display:none}}
+@media(max-width:750px){header{gap:9px}.refLabel{display:inline}nav button{flex:1;padding:8px 4px}}
+@media(max-width:535px){.refLabel{display:none}nav button:last-child{flex:none;padding-inline:10px}nav button{font-size:12px;gap:5px}}
+@media(max-width:403px){.compactName{display:inline}.longName{display:none}}
 </style></head>
 <body><header><div class="brand">
 <svg class="mk" fill="currentColor" viewBox="0 0 361 462"><path pathLength="1" d="M361 111.247C361 49.9761 311.288 0.127619 250.138 0.0236722C250.138 0.0236722 250.069 0.0236722 250.045 0.0236722C250.022 0.0236722 249.976 0.0236722 249.953 0.0236722C249.907 0.0236722 249.873 0.0236722 249.826 0.0236722C230.119 -0.299719 210.885 2.69165 192.712 8.91694C153.171 22.4301 118.657 51.6393 95.5487 91.1739C55.9962 158.809 66.063 241.793 95.9868 306.391L0 439.836H27.2601L107.368 328.474C112.488 337.413 117.954 345.868 123.697 353.698C148.823 387.932 178.851 410.107 199.607 422.685C263.791 461.561 346.459 462 349.941 462H361V295.719H261.035V221.928C317.089 216.338 361 168.846 361 111.259V111.247ZM111.093 285.359C87.6382 227.195 82.6682 157.007 114.621 102.354C125.207 84.2672 138.434 68.6635 153.517 56.1668C144.222 72.4172 138.883 91.2085 138.883 111.236C138.883 144.349 153.424 174.112 176.418 194.497L111.081 285.347L111.093 285.359ZM238.895 417.603C229.37 413.688 219.972 409.114 211.035 403.697C191.997 392.171 164.483 371.843 141.501 340.555C136.289 333.463 131.377 325.864 126.787 317.86H238.895V417.603ZM238.895 295.707H130.915L194.372 207.479C207.714 215.241 222.797 220.311 238.895 221.916V295.707ZM238.895 199.545C227.606 198.136 216.951 194.659 207.368 189.416L238.895 145.596V199.556V199.545ZM338.86 317.86V439.374C323.212 438.404 292.919 435.274 261.023 425.468V317.86H338.86ZM189.471 176.364C172.013 160.091 161.012 136.957 161.012 111.236C161.012 62.1264 200.899 22.176 249.93 22.176C298.961 22.176 338.848 62.1264 338.848 111.236C338.848 156.58 304.819 194.047 261.012 199.533V76.8869L189.471 176.364Z"/></svg><div><b>Adele Labs</b><small>Кибербезопасность</small></div></div><nav id="nav"></nav><div class="row end" id="tools"></div></header>
@@ -152,14 +171,14 @@ return '<svg class="art" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGra
 '<rect x="9" y="5" width="37" height="43" rx="6" fill="#e58e42"/><rect x="8" y="3" width="36" height="43" rx="5" fill="url(#g4)"/><path stroke="#eab559" stroke-width="4" d="M15 3v43"/><path d="M21 15h16m-16 7h15m-15 7h12" stroke="#9d8a76" stroke-linecap="round" stroke-width="2"/>'
 ][i]+'</svg>'}
 const bug='<svg id="bug" viewBox="0 0 23 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fa737b" d="M5 1h2v2H5zm11 0h2v2h-2zM7 3h2v2H7zm7 0h2v2h-2zM5 5h13v2h2v2h2v7h-3v-4h-1v5H5v-5H4v4H1V9h2V7h2zM5 17v2H2v-2zm13 0h3v2h-3z"/><path fill="#ff9a91" d="M5 5h13v2H5zM3 7h2v2H3z"/><path fill="#d74e68" d="M5 15h13v2H5z"/><path fill="#191a24" d="M6 8h2v1h2v3H6zm11 0h-2v1h-2v3h4zM9 14h5v2H9z"/><path fill="#fff" d="M6 10h1v1H6zm10 0h1v1h-1z"/></svg>';
-const phases=[
+const virusPhases=[
  ['Диагностика','scan','#bdccff'],
  ['Поиск вируса','search','#ffdbb6'],
  ['Изоляция угрозы','shield','#d9c6fb'],
  ['Очистка системы','trash','#ffc6d1'],
  ['Восстановление','reset','#b8edcf']
 ];
-const lessons=[
+const virusLessons=[
  ['status','Проверьте состояние ПК','Введите команду в терминале и нажмите Enter. Обратите внимание на загрузку процессора и предупреждения.','Нажмите на строку с командой, чтобы вставить её. ЦП — центральный процессор.','Защита подала сигнал. Загрузка ЦП достигла 94 %. Сама по себе высокая нагрузка ещё не доказывает заражение.','Показать состояние ПК'],
  ['net off','Отключите сеть','Изолируйте учебный компьютер от сети, чтобы ограничить распространение угрозы.','Слово off означает «выключить». Значок сети внизу изменится.','Сеть отключена. Учебный ПК больше не может передать угрозу по сети.','Отключить учебный ПК от сети'],
  ['notify teacher','Сообщите учителю','Зарегистрируйте инцидент. В тренажёре роль учителя выполняет программа.','В реальной ситуации сразу позовите учителя. Здесь сообщение никуда не отправляется.','Учитель в симуляторе принял заявку и разрешил продолжить.','Создать учебную заявку'],
@@ -181,16 +200,54 @@ const lessons=[
  ['verify','Проверьте целостность','Сверьте работу защиты и сохранность учебных файлов с контрольной копией. Получите разрешение на подключение.','Чистый результат проверки важен, но нужно убедиться и в сохранности данных.','Защита включена, файлы совпали с эталоном. Виртуальный учитель разрешил подключение.','Сверить файлы и состояние защиты'],
  ['net on','Верните ПК в сеть','Разрешение получено. Подключите учебный компьютер обратно и изучите итоговый отчёт.','Слово on означает «включить». На реальном школьном ПК решение принимает ответственный специалист.','Учебный компьютер подключён. Угроза устранена, сохранность данных проверена.','Подключиться к учебной сети']
 ];
+const recoveryPhases=[
+ ['Первые действия','scan','#bdccff'],
+ ['Поиск причины','search','#ffdbb6'],
+ ['Удаление угрозы','shield','#d9c6fb'],
+ ['Резервные копии','box','#a9e3f6'],
+ ['Проверка данных','check','#b8edcf']
+];
+const recoveryLessons=[
+ ['status','Проверьте сигнал защиты','Три проекта перестали открываться. Проверьте состояние ПК и выясните, что заметила защита.','Наберите status и нажмите Enter. Важны изменения файлов, даже если процессор не перегружен.','Три проекта изменились одновременно. ЦП загружен на 26 %.','Показать состояние ПК'],
+ ['net off','Изолируйте компьютер','Отключите сеть учебного ПК, чтобы прервать обмен с общей папкой класса.','Сначала ограничьте распространение угрозы. Пока не подключайте носители с копиями.','Обмен с общей папкой приостановлен.','Отключить учебный ПК от сети'],
+ ['notify teacher','Позовите учителя','Сообщите о недоступных работах. В симуляторе учитель зарегистрирует инцидент и разрешит проверку.','В реальной ситуации сразу позовите учителя. Тренажёр никуда не отправляет сообщения.','Учитель зарегистрировал заявку № 12. Работать можно только с учебными данными.','Создать учебную заявку'],
+ ['log','Установите время события','Найдите в журнале первый подозрительный запуск. Запишите время и название программы для выбора резервной копии.','Обратите внимание, что произошло после сохранения третьего проекта.','В 10:16 запущена программа PaintPlus.run. В 10:17 три проекта стали недоступны.','Посмотреть журнал событий'],
+ ['files projects','Найдите пострадавшие работы','Проверьте папку «Проекты». Как изменились имена трёх файлов? Запомните код презентации.','Ищите имя с расширением .pptx перед новой частью .locked.','У трёх файлов появилось окончание .locked. Презентация «Марс» имеет код D2.','Открыть список проектов'],
+ ['audit D2','Кто изменил презентацию?','Посмотрите историю изменений презентации. Подставьте код её файла. Запишите PID последнего процесса, изменившего файл.','После audit укажите код презентации «Марс». PID — номер работающей программы.','Последнюю запись в D2 выполнил процесс 562 в 10:17.','Проверить историю изменений проекта','audit <код>'],
+ ['processes','Сопоставьте улики','Найдите PID из истории изменений в списке процессов. Сравните имя программы с журналом.','Штатный редактор тоже работает с документами. Сравните имя, время и PID, а не только нагрузку.','PID 562 соответствует PaintPlus.run. Редактор с PID 340 работает штатно.','Показать активные процессы'],
+ ['scan 562','Проверьте подозрение','Проверьте процесс, связанный с изменениями. Найдите код опасного файла в ответе антивируса.','После scan укажите PID процесса PaintPlus.run.','Антивирус подтвердил угрозу FrostLock. Её источник — программа F8.','Проверить процесс антивирусом','scan <PID>'],
+ ['stop 562','Остановите блокировку','Остановите подтверждённый процесс по PID. Проверьте, стали ли доступны документы.','Используйте номер процесса из результата scan. Остановка не отменяет предыдущие изменения.','Новых изменений нет. Три документа по-прежнему недоступны.','Остановить вредоносный процесс','stop <PID>'],
+ ['quarantine F8','Изолируйте программу','Поместите в карантин источник угрозы. Используйте код программы из результата антивирусной проверки.','Коды D1, D2 и D3 принадлежат работам учеников. Код программы начинается с F.','В карантине только F8. Виртуальный учитель подтвердил удаление программы.','Изолировать подтверждённую угрозу','quarantine <код>'],
+ ['remove confirmed','Удалите источник','Удалите из карантина программу, которую проверил виртуальный учитель. Сохраните повреждённые работы для разбора.','Команда удаляет только подтверждённую угрозу из карантина.','PaintPlus.run удалена. Повреждённые работы сохранены отдельно.','Удалить подтверждённую угрозу'],
+ ['scan full','Проверьте систему','Перед восстановлением данных проведите полную проверку учебного ПК.','Нужно убедиться, что восстановленные документы не будут снова заблокированы.','Полная проверка не нашла угроз. Учитель открыл доступ к каталогу изолированных копий.','Проверить весь диск'],
+ ['backups','Сравните три копии','Какая копия содержит все три проекта и сделана до запуска программы? Сравните время с журналом.','Событие началось в 10:16. Более новая копия могла сохранить уже повреждённые работы.','B1 сделана до создания третьего проекта, B3 — после инцидента. Подходит B2 за 10:10.','Показать каталог резервных копий'],
+ ['check B2','Проверьте выбранную копию','Укажите код последней полной копии до заражения. Проверьте её содержимое и результат сканирования.','Нужны три доступных проекта и время до 10:16. В 10:10 сохранена B2.','В B2 все три проекта читаются. Проверка не выявила угроз.','Проверить резервную копию','check <код>'],
+ ['restore B2','Восстановите проекты','С разрешения учителя восстановите проверенную копию в отдельную папку, сохранив повреждённые версии.','Используйте код только что проверенной копии. Виртуальные файлы появятся в приложении «Файлы».','В папку «Восстановлено» скопированы три проекта из B2. Оригиналы оставлены для разбора.','Восстановить проекты из копии','restore <код>'],
+ ['compare B2','Сверьте содержимое','Сопоставьте восстановленные файлы с выбранной копией. Все ли три работы совпадают?','Укажите код той же копии. Одного совпадения имён файлов недостаточно.','Содержимое всех трёх файлов совпадает с B2.','Сравнить проекты с резервной копией','compare <код>'],
+ ['reboot','Перезагрузите учебный ПК','Перезапустите систему без подключения к сети. Убедитесь, что после входа изменения не повторяются.','Перезагрузка действует только внутри учебного рабочего стола.','После перезагрузки PaintPlus.run не запустилась. Новых блокировок нет.','Перезагрузить виртуальный ПК'],
+ ['scan full','Повторите сканирование','Ещё раз проверьте весь диск вместе с папкой восстановленных проектов.','Повторите проверку, которую вы выполняли перед выбором копии.','Угроз нет. Проверка охватила все три восстановленные работы.','Проверить весь диск'],
+ ['verify','Проверьте работы','Проверьте, открываются ли проекты в учебных приложениях. Дождитесь разрешения на подключение к сети.','Сравнение с копией проверяло совпадение данных. Сейчас проверяется, можно ли ими пользоваться.','Текст, презентация и таблица открываются. Учитель разрешил вернуть ПК в сеть.','Проверить доступность проектов'],
+ ['net on','Завершите восстановление','Подключите учебный компьютер к сети и сохраните итоговый отчёт.','Подключение разрешено после проверки защиты и доступности всех трёх работ.','ПК снова в сети. Три проекта восстановлены, угроза удалена.','Подключиться к учебной сети']
+];
 function landscape(){
  const cv=$('scene'), r=cv.getBoundingClientRect();if(!r.width)return;
  const W=cv.width=Math.round(Math.max(320,r.width/2)),H=cv.height=Math.round(Math.max(220,r.height/2)),g=cv.getContext('2d');
- let seed=32764; const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), s=Math.sin, floor=Math.floor;
- function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(floor(x),floor(y),Math.ceil(w),Math.ceil(h))}
- function gradient(y,h,cols){let gr=g.createLinearGradient(0,y,0,y+h);cols.forEach((v,i)=>gr.addColorStop(i/(cols.length-1),v));box(0,y,W,h,gr)}
+ let seed=mission?82435:32764; const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), s=Math.sin, floor=Math.floor;
+ const palette=mission?{'#777ee2':'#141a51','#afabfa':'#234689','#edb6e2':'#4180a9','#ffc9b1':'#62d1cc','#ffdfa0':'#bdf6ef','#ffb6ab':'#72d5e0','#c989c6':'#428cb8','#7a6bb9':'#2f6596','#43448a':'#122958','#e1b8ef':'#365794','#ffd6e1':'#658abe','#d7b6f1':'#314b8a','#fbd3f4':'#5685ba','#f9b9cf':'#46689d','#ffdcda':'#6d9fcf','#ebaed1':'#35558a','#ffd2d3':'#6a93c4','#ffb59c':'#56aaba','#ffe0b6':'#88d7e3','#ffe0c38c':'#87d9f259','#d288b4':'#4880ab','#a474b2':'#315f93','#7962ab':'#275580','#5a5197':'#224471','#393979':'#193463','#272966':'#0d2149','#30306a':'#122657','#171c4f':'#061b36','#141747':'#04152e','#1c1e52':'#0b1c42','#fff5b4ab':'#c6fff7ae','#ffd691bf':'#8cfff8bf','#fff8cd':'#edfff7'}:{};
+ function box(x,y,w,h,c){g.fillStyle=palette[c]||c;g.fillRect(floor(x),floor(y),Math.ceil(w),Math.ceil(h))}
+ function gradient(y,h,cols){let gr=g.createLinearGradient(0,y,0,y+h);cols.forEach((v,i)=>gr.addColorStop(i/(cols.length-1),palette[v]||v));box(0,y,W,h,gr)}
  let horizon=floor(H*.704),sun=floor(W*(innerWidth>1150?.918:.936)),sy=floor(H*.34),rad=floor(Math.min(W*(innerWidth>1150?.051:.040),H*.071));
  gradient(0,horizon,['#777ee2','#afabfa','#edb6e2','#ffc9b1','#ffdfa0']);
- const glow=g.createRadialGradient(sun,sy,0,sun,sy,H*.57);glow.addColorStop(0,'#ffec9ef5');glow.addColorStop(.47,'#ffa59666');glow.addColorStop(1,'#ffb3ba00');box(0,0,W,horizon,glow);
- for(let i=0;i<65;i++){let x=rand()*W,y=rand()*H*.24;box(x,y,1,1,'#fff9');if(i%14===0){box(x-1,y,3,1,'#fffa');box(x,y-1,1,3,'#fffa')}}
+ const glow=g.createRadialGradient(sun,sy,0,sun,sy,H*.57);glow.addColorStop(0,mission?'#dcfffef5':'#ffec9ef5');glow.addColorStop(.47,mission?'#52e9ef59':'#ffa59666');glow.addColorStop(1,'#ffb3ba00');box(0,0,W,horizon,glow);
+ if(mission){
+  for(let x=0;x<W;x++){
+   const h=floor(H*(.14+.053*s(x/W*9)+.025*s(x/W*15))),a=.18+.24*rand();
+   let glow=g.createLinearGradient(0,0,0,h);glow.addColorStop(0,'#6bfadc00');glow.addColorStop(.8,'#6bfadc44');glow.addColorStop(1,'#6bfadcb9');
+   g.globalAlpha=a;box(x,0,1,h,glow)
+  }
+  g.globalAlpha=1;
+ }
+ for(let i=0;i<(mission?180:65);i++){let x=rand()*W,y=rand()*H*.24;box(x,y,1,1,'#fff9');if(i%14===0){box(x-1,y,3,1,'#fffa');box(x,y-1,1,3,'#fffa')}}
  for(let y=-rad;y<=rad;y++){let d=Math.round(Math.sqrt(rad*rad-y*y));box(sun-d,sy+y,d*2,1,'#fff8cd')}
  function cloud(x,y,w,h,col,top){
   let parts=Array.from({length:11},()=>[rand()*.9,.05+rand()*.16,.23+rand()*.77]);
@@ -241,10 +298,114 @@ function landscape(){
 }
 new ResizeObserver(landscape).observe($('desk'));
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const key='adele-pixelbug-v1';
-let n=0,historyRows=[],attempts=0,hints=[],dark=false,app=0,opened=new Set([0]),past=[],pos=0;
-try{let v=JSON.parse(localStorage.getItem(key));if(v&&Number.isInteger(v.n)&&v.n>=0&&v.n<=20&&Array.isArray(v.rows)){n=v.n;historyRows=v.rows.filter(r=>Array.isArray(r)&&typeof r[3]!=="string");attempts=v.attempts;hints=v.hints;dark=v.dark}}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify({n,rows:historyRows.slice(-65),attempts,hints,dark}))}catch{}}
+const scenarios=[
+ {title:'Удаление вируса',pc:'PC-07',key:'adele-pixelbug-v1',lessons:virusLessons,phases:virusPhases},
+ {title:'Спасение файлов',pc:'PC-12',key:'adele-frostlock-v1',lessons:recoveryLessons,phases:recoveryPhases}
+];
+const memory=new Map();
+function read(k){if(memory.has(k))return memory.get(k);try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+function store(k,v){memory.set(k,v);try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+let mission=read('adele-current')===1?1:0,lessons,phases,pcName,prefix;
+let n=0,historyRows=[],attempts=0,hints=[],dark=read('adele-theme')??read(scenarios[0].key)?.dark??false,app=0,opened=new Set([0]),past=[],pos=0;
+function loadMission(id){
+ mission=id;
+ const config=scenarios[id],v=read(config.key);
+ lessons=config.lessons;phases=config.phases;pcName=config.pc;
+ prefix='<b class="mint">student@'+pcName.toLowerCase()+'</b><span class="dim">:</span><b class="violet">~</b>$';
+ $('prefix').innerHTML=prefix;
+ document.querySelector('.pcname').textContent=pcName;
+ document.querySelector('#side h1').textContent=config.title;
+ document.title='Adele Labs · '+config.title;
+ document.body.dataset.mission=id;
+ n=Number.isInteger(v?.n)&&v.n>=0&&v.n<=20?v.n:0;
+ historyRows=Array.isArray(v?.rows)?v.rows.filter(Array.isArray):[];
+ attempts=Number.isInteger(v?.attempts)?v.attempts:0;
+ hints=Array.isArray(v?.hints)?v.hints:[];
+ past=historyRows.map(r=>r[0]).filter(Boolean);pos=past.length;
+}
+function save(){
+ store(scenarios[mission].key,{n,rows:historyRows.slice(-65),attempts,hints,dark});
+ store('adele-theme',dark);store('adele-current',mission)
+}
+function switchMission(id){
+ if($('modal').open)closeModal();
+ if(id===mission){practice();return}
+ save();loadMission(id);save();
+ if($('pc').classList.contains('big'))wide();
+ win.classList.remove('max');win.removeAttribute('style');opened.clear();
+ $('filter').value='';$('in').value='';practice();openApp(0);refresh();landscape();
+ if(innerWidth<=870)window.scrollTo(0,0)
+}
+const lock='<svg id="bug" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#b5d9fa" d="M7 3h2V1h6v2h2v2h2v6h-3V6h-2V4h-4v2H8v5H5V5h2z"/><path fill="#ffb854" d="M3 9h18v2h2v10h-2v2H3v-2H1V11h2z"/><path fill="#ffde8b" d="M3 9h18v2H3zm0 2h2v8H3z"/><path fill="#e47742" d="M3 21h18v-2h2v2h-2v2H3z"/><path fill="#28273f" d="M10 13h4v4h-1v3h-2v-3h-1z"/></svg>';
+const projects=['Экология.docx','Марс.pptx','Бюджет.xlsx'];
+function projectRows(){return projects.map((name,i)=>['D'+(i+1),name+(n>=15?'':'.locked'),n>=19?'Открывается':n>=16?'Совпадает с B2':n>=15?'Из B2':'Заблокирован'])}
+const copies=[['B1','09:30','2 проекта'],['B2','10:10','3 проекта'],['B3','10:20','3 проекта']];
+function recoveryEvents(){return [['10:04','Сохранён третий проект'],['10:16','Запуск PaintPlus.run'],['10:17','Изменены D1, D2 и D3'],['10:18','Сигнал защиты']]}
+function recoveryProcesses(){
+ const rows=[['101','Система','4 %'],['226','Защита','3 %'],['340','Редактор','12 %']];
+ if(running())rows.push(['562','PaintPlus.run','7 %']);return rows
+}
+function recoveryStatus(){
+ if(n===20)return 'Данные восстановлены';
+ if(n>=19)return 'Работы доступны';
+ if(n>=16)return 'Файлы сверены';
+ if(n>=15)return 'Копия восстановлена';
+ if(n>=12)return 'Нужна копия';
+ if(n>=11)return 'Угроза удалена';
+ if(n>=10)return 'Файл в карантине';
+ if(n>=9)return 'Процесс остановлен';
+ return 'Файлы заблокированы'
+}
+function recoverOutput(c){
+ switch(c){
+ case 'status':return 'ЦП: '+(running()?26:19)+' %   Сеть: '+(online()?'подключена':'отключена')+'\n'+condition()+' · '+(n<15?'Недоступно проектов: 3':'Восстановлено проектов: 3');
+ case 'log':return fmt(recoveryEvents());
+ case 'files projects':return (n<15?'Проекты':'Восстановлено')+'\n'+fmt(projectRows());
+ case 'audit d2':return 'D2 · Марс.pptx · журнал инцидента\n10:01   Редактор (PID 340) · сохранение\n10:17   PID 562 · изменение и блокировка';
+ case 'processes':return 'PID   Программа        ЦП\n'+fmt(procs().map(([pid,name,cpu])=>[pid,name.padEnd(14),cpu]));
+ case 'scan 562':return 'PID 562 · PaintPlus.run · F8\nПодтверждена угроза FrostLock.\nТип: программа-вымогатель.';
+ case 'scan full':return n<15?'Угроз нет. Проекты всё ещё заблокированы.\nКаталог резервных копий доступен.':'Проверены система и папка «Восстановлено».\nУгроз нет.';
+ case 'backups':return 'Код  Время   Состав\n'+fmt(copies)+'\nПервый подозрительный запуск: 10:16.';
+ case 'check b2':return 'B2 · 10:10 · Угроз нет. Читаются 3 из 3.\n'+projects.join(' · ')+'\nУчитель разрешил восстановление из B2.';
+ case 'compare b2':return projects.map(f=>'✓ '+f+' · совпадает').join('\n');
+ case 'verify':return projects.map(f=>'✓ '+f+' · открывается').join('\n')+'\nУчитель разрешил подключиться к сети.';
+ default:return lessons[n][4]
+ }
+}
+function recoveryError(c){
+ if(/^(check|compare|restore) b[123]$/.test(c)){
+  if(n<12)return 'Каталог недоступен. Сначала устраните угрозу и проверьте ПК.';
+  if(c.endsWith('b1'))return 'В B1 только две работы. В 09:30 третьего проекта ещё не было. Найдите полную копию.';
+  if(c.endsWith('b3'))return 'B3 сохранена в 10:20, после блокировки в 10:17. Три файла уже недоступны. Сравните время с журналом.';
+  if(c.startsWith('restore')&&n<14)return 'Дождитесь проверки выбранной копии и разрешения учителя.'
+ }
+ if(/^audit d[13]$/.test(c))return 'Этот проект тоже пострадал. Найдите презентацию по расширению .pptx.';
+ if(/^(scan|stop) (101|226|340)$/.test(c))return 'Это штатная программа. Найдите PID последнего изменения презентации.';
+ if(/^(quarantine|remove) d[123]$/.test(c))return 'Это учебная работа. Сохраните её для разбора и найдите файл, указанный антивирусом.';
+ if(c==='net on')return 'Сначала проверьте систему и убедитесь, что работы открываются.';
+ if(c==='remove confirmed'&&n<10)return 'Сначала проверьте источник и поместите программу в карантин.';
+ if(c==='backups'&&n<12)return 'Резервные копии изолированы до завершения полной проверки.';
+ return ''
+}
+function recoveryView(){
+ let title,desc,rows;
+ if(app===1){
+  title=n>=15?'Восстановлено':'Проекты';desc=n>=15?'Откройте проект для просмотра. Повреждённые версии сохранены отдельно.':'Нажмите на имя проекта, чтобы проверить доступность документа.';
+  rows=projectRows()
+ }
+ if(app===2){title='Процессы · ЦП '+(running()?26:19)+' %';rows=procs();desc='Слева указан PID, справа — доля процессорного времени.'}
+ if(app===3){title=condition();rows=[['shield','Защита','Включена'],[online()?'wifi':'off','Сеть',online()?'Подключена':'Отключена'],['box','Карантин',n===10?'F8':'Пусто'],['file','Полная проверка',n<12?'Не проводилась':'Угроз нет']];desc=n<8?'Проверьте сигнал защиты через терминал.':'FrostLock · '+(n<11?'Обнаружен':'Удалён')}
+ if(app===4){title='События PC-12';rows=events().reverse();desc='Сначала показаны последние события.'}
+ $('app').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>'+rows.map(([a,b,c],i)=>'<div class="appLine"><span class="tag">'+(app===3?ic(a):a)+'</span>'+(app===1?'<button class="project" onclick="previewProject('+i+')">'+b+'</button>':'<b>'+b+'</b>')+'<small>'+c+'</small></div>').join('')+(app===1&&n>=12?'<h3 style="margin-top:22px">Резервные копии</h3>'+copies.map(([a,b,c])=>'<div class="appLine"><span class="tag">'+a+'</span><b>'+b+'</b><small>'+c+(n>=14&&a==='B2'?' · Проверена':'')+'</small></div>').join(''):'');
+ $('app').scrollTop=0
+}
+function previewProject(i){
+ const content=[
+ '<div class="paper"><h2>Как экономить воду в школе</h2><p>Мы измерили, сколько воды теряет капающий кран за минуту. За день набралось бы почти два ведра.</p><h3>Что можно сделать</h3><p>Закрывать краны после мытья рук и сообщать о протечках взрослым.</p></div>',
+ '<div class="mars"><div>СОЛНЕЧНАЯ СИСТЕМА</div><h2>Марс</h2>Четвёртая планета от Солнца</div>',
+ '<table class="budget"><tr><th>Для выставки</th><th>Расходы</th></tr><tr><td>Бумага</td><td>280 ₽</td></tr><tr><td>Краски</td><td>450 ₽</td></tr><tr><td>Картон</td><td>170 ₽</td></tr><tr><th>Итого</th><th>900 ₽</th></tr></table>'];
+ modal(projectRows()[i][1],n<15?'<span class="tag bad">Файл недоступен</span><p>Защита заблокировала открытие изменённой версии. Найдите причину блокировки и восстановите проект из проверенной копии.</p>':'<span class="tag good">Восстановлено из B2</span>'+content[i])
+}
 const online=()=>n<2||n===20, running=()=>n<9, quarantined=id=>n<16&&n>=(id==='F2'?14:10);
 const phase=()=>Math.min(4,Math.floor(n/4)), syntax=t=>t[6]||t[0], pre=t=>syntax(t).split('<')[0];
 const btn=(label,icon,call,cls='square',size=18)=>'<button class="'+cls+'" title="'+label+'" aria-label="'+label+'" onclick="'+call+'">'+ic(icon,size)+'</button>';
@@ -253,19 +414,20 @@ function modal(title,html){
  $('modal').showModal()
 }
 function closeModal(){$('modal').close()}
-function help(){modal('Как пройти практикум','<p>На учебном ПК появилась подозрительная программа. Ваша задача — найти её, удалить и убедиться, что файлы ученика целы.</p><ol class="list">'+[
+function help(){modal('Как пройти практикум',(mission?'<p>На PC-12 перестали открываться три проекта. Выясните причину, устраните угрозу и восстановите работы из резервной копии.</p>':'<p>На учебном ПК появилась подозрительная программа. Ваша задача — найти её, удалить и убедиться, что файлы ученика целы.</p>')+'<ol class="list">'+[
  'Читайте текущее задание. Нажмите на строку с командой или наберите её латиницей в терминале. Нажмите Enter.',
  'Вместо &lt;PID&gt; или &lt;код&gt; подставьте значение из результатов. Стрелки ↑ и ↓ возвращают ранее введённые команды.',
  'Открывайте приложения на рабочем столе одним нажатием. Вернуться к вводу можно по значку терминала. Описание команд есть в справочнике.',
  'Команда help показывает справку, clear очищает экран. Ход работы сохраняется в этом браузере, если доступно локальное хранилище.'
  ].map((x,i)=>'<li><span class="tag">'+(i+1)+'</span>'+x+'</li>').join('')+'</ol><div id="report">Все команды вымышлены и действуют только в этом окне. При настоящем заражении прекратите работу и сразу позовите учителя.</div>')}
-function reset(){modal('Начать заново?','<p>Прогресс и история команд этого практикума будут удалены. Учебный ПК вернётся к первому шагу.</p><div class="actions"><button class="pill" onclick="closeModal()">Отмена</button><button class="solid" onclick="restart()">Начать заново</button></div>')}
+function reset(){modal('Начать заново?','<p>Сбросится только задание «'+scenarios[mission].title+'». Прогресс другого задания сохранится. Учебный ПК вернётся к первому шагу.</p><div class="actions"><button class="pill" onclick="closeModal()">Отмена</button><button class="solid" onclick="restart()">Начать заново</button></div>')}
 function restart(){n=attempts=pos=0;hints=[];historyRows=[];past=[];opened.clear();$('in').value='';$('win').classList.remove('max');$('win').removeAttribute('style');closeModal();practice();openApp(0);refresh();save()}
 function theme(toggle=false){if(toggle)dark=!dark;document.documentElement.dataset.theme=dark?'dark':'light';
  $('tools').innerHTML='<button class="pill" onclick="help()" aria-label="Как пройти">'+ic('help')+'<span class="helptext">Как пройти</span></button>'+btn('Начать заново','reset','reset()')+btn('Сменить тему',dark?'sun':'moon','theme(true)');if(toggle)save()}
 function practice(ref=false){
  $('pc').hidden=$('side').hidden=ref;$('ref').hidden=!ref;
- $('nav').innerHTML=['Практикум','Справочник'].map((x,i)=>'<button class="'+(!!i===ref?'active':'')+'" onclick="practice('+!!i+')">'+ic(i?'book':'monitor')+x+'</button>').join('');
+ $('nav').innerHTML=scenarios.map((v,i)=>'<button aria-label="'+v.title+'" aria-pressed="'+(!ref&&mission===i)+'" class="'+(!ref&&mission===i?'active':'')+'" onclick="switchMission('+i+')"><span class="number">'+(i+1)+'</span><span class="longName">'+v.title+'</span><span class="compactName">'+(i?'Файлы':'Вирус')+'</span></button>').join('')+'<button aria-label="Справочник" title="Справочник команд" class="'+(ref?'active':'')+'" onclick="practice(true)">'+ic('book')+'<span class="refLabel">Справочник</span></button>';
+ $('ref').querySelector('h1').textContent='Справочник · '+scenarios[mission].title;
  if(ref){catalog();$('filter').focus()}
 }
 function catalog(){
@@ -283,7 +445,7 @@ function panel(){
  $('progress').innerHTML=lessons.map((t,i)=>'<i class="'+(i<n?'done':'')+'"></i>').join('');
  $('phases').innerHTML=phases.map(([name,icon,color],i)=>'<button class="phase '+(phase()===i&&n<20?'on':'')+'" onclick="phaseInfo('+i+')" title="'+name+'" aria-label="'+name+'"><span class="pic" style="background:'+color+'">'+ic(icon,20)+'</span><span class="name">'+name+'</span><small>'+(n>=4*i+4?ic('check',17):Math.max(0,n-i*4)+' / 4')+'</small>'+ic('next',15)+'</button>').join('');
  $('side').scrollTop=0;
- if(n===20){$('task').innerHTML='<span class="tag good">'+ic('check')+'Практикум завершён</span><h2>Вирус удалён</h2><p>Два объекта удалены. Файлы ученика сохранены, защита работает.</p><button class="solid" style="margin-top:16px;width:100%" onclick="report()">Итоговый отчёт</button>';$('hint').innerHTML='<button onclick="reset()">'+ic('reset')+'Начать заново</button>';return}
+ if(n===20){$('task').innerHTML='<span class="tag good">'+ic('check')+'Практикум завершён</span><h2>'+(mission?'Проекты спасены</h2><p>Три работы восстановлены из B2. Откройте «Файлы», чтобы посмотреть их.':'Вирус удалён</h2><p>Два объекта удалены. Файлы ученика сохранены, защита работает.')+'</p><button class="solid" style="margin-top:16px;width:100%" onclick="report()">Итоговый отчёт</button>';$('hint').innerHTML='<button onclick="reset()">'+ic('reset')+'Начать заново</button>';return}
  let t=lessons[n];
  $('task').innerHTML='<div class="step"><span class="dot"></span>Шаг '+(n+1)+' из 20</div><h2>'+t[1]+'</h2><p>'+t[2]+'</p><button class="insert" title="Вставить в терминал" onclick="insert(pre(lessons[n]))">'+ic('terminal',17)+'<code>'+esc(syntax(t))+'</code>'+ic('copy',17)+'</button>';
  $('hint').innerHTML='<button onclick="hint()" aria-expanded="false">'+ic('bulb',18)+'Подсказка'+ic('down',16)+'</button><p hidden>'+t[3]+'<br>Команда <code>'+t[0]+'</code></p>';
@@ -292,20 +454,25 @@ function hint(){const p=$('hint').lastElementChild;p.hidden=!p.hidden;$('hint').
 function insert(value){if(!$('ref').hidden)practice();openApp(0);$('in').value=value;focusInput()}
 function focusInput(){$('in').focus({preventScroll:true});$('term').scrollTop=$('term').scrollHeight;if(innerWidth<=870)$('in').scrollIntoView({block:'nearest'})}
 function report(){
- modal('Итоговый отчёт','<span class="tag good">'+ic('shield')+'PC-07 · Угроз нет</span><p>Выполнены все 20 шагов. В архиве Фото.zip была программа Фото.jpg.run. Часть имени «.jpg» маскировала программу под фотографию.</p><div id="report">Остановлен процесс 418. Запись A2 отключена. Архив и программа удалены. После перезагрузки проверка не нашла угроз. Фотография и учебные работы целы.<br><br>Шагов с подсказкой — '+hints.length+'<br>Попыток с ошибкой — '+attempts+'</div><p><b>Для обсуждения</b><br>Почему остановки процесса недостаточно? Как отличить фотографию от программы с похожим именем?</p><button class="solid" onclick="downloadReport()">'+ic('download')+'Скачать отчёт</button>')
+ const recovered=mission===1;
+ const summary=recovered?'На PC-12 программа PaintPlus.run заблокировала три работы. Вы нашли источник по журналу и истории изменений презентации.':'В архиве Фото.zip была программа Фото.jpg.run. Часть имени «.jpg» маскировала программу под фотографию.';
+ const detail=recovered?'Процесс 562 остановлен, программа F8 удалена. Три проекта восстановлены из копии B2 за 10:10. Их содержимое совпадает с копией. Все работы открываются.':'Остановлен процесс 418. Запись A2 отключена. Архив и программа удалены. После перезагрузки проверка не нашла угроз. Фотография и учебные работы целы.';
+ const question=recovered?'Почему самая новая копия не подошла? Как убедиться, что восстановлены все проекты?':'Почему остановки процесса недостаточно? Как отличить фотографию от программы с похожим именем?';
+ modal('Итоговый отчёт','<span class="tag good">'+ic('shield')+pcName+' · Угроз нет</span><p>Выполнены все 20 шагов. '+summary+'</p><div id="report">'+detail+'<br><br>Шагов с подсказкой — '+hints.length+'<br>Попыток с ошибкой — '+attempts+'</div><p><b>Для обсуждения</b><br>'+question+'</p><button class="solid" style="width:100%" onclick="downloadReport()">'+ic('download')+'Скачать отчёт</button><button class="nextTask" onclick="switchMission('+(1-mission)+')">К заданию «'+scenarios[1-mission].title+'»'+ic('arrow')+'</button>')
 }
 function downloadReport(){
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Adele Labs — Удаление вируса / PC-07\n'+new Date().toLocaleString('ru')+'\n20 из 20 шагов\n'+$('report').innerText+'\n\n'+lessons.map((t,i)=>(i+1)+'. '+t[1]+' — '+t[0]+'\n'+t[4]).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='PC-07-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Adele Labs — '+scenarios[mission].title+' / '+pcName+'\n'+new Date().toLocaleString('ru')+'\n20 из 20 шагов\n'+$('report').innerText+'\n\n'+lessons.map((t,i)=>(i+1)+'. '+t[1]+' — '+t[0]+'\n'+t[4]).join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download=pcName+'-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 const dataFiles=()=>[['F1','Фото.jpg','Снимок · 2 МБ'],['F2','Фото.zip','Архив · 4 МБ'],['F3','Фото.jpg.run','Программа · 3 МБ'],['F4','Задачи.pdf','Документ · 87 КБ']].filter(([id])=>!['F2','F3'].includes(id)||n<16&&!quarantined(id));
-function procs(){let a=[['101','Система','4 %'],['226','Защита','3 %'],['311','Редактор','2 %']];if(running())a.push(['418','Фото.jpg.run','85 %']);return a}
-function events(){return [['09:10','Сохранён архив Фото.zip'],['09:11','Архив распакован'],['09:12','Запуск Фото.jpg.run'],['09:13','Сигнал защиты']].concat(lessons.slice(0,n).map((t,i)=>['Шаг '+(i+1),t[1],t[0]]))}
-function condition(){return n===20?'Система защищена':n>=18?'Угроз нет':n>=16?'Нужна проверка':n>=14?'Угрозы изолированы':n>=10?'Файл в карантине':n>=9?'Процесс остановлен':'Обнаружена угроза'}
+function procs(){if(mission)return recoveryProcesses();let a=[['101','Система','4 %'],['226','Защита','3 %'],['311','Редактор','2 %']];if(running())a.push(['418','Фото.jpg.run','85 %']);return a}
+function events(){return (mission?recoveryEvents():[['09:10','Сохранён архив Фото.zip'],['09:11','Архив распакован'],['09:12','Запуск Фото.jpg.run'],['09:13','Сигнал защиты']]).concat(lessons.slice(0,n).map((t,i)=>['Шаг '+(i+1),t[1],t[0]]))}
+function condition(){if(mission)return recoveryStatus();return n===20?'Система защищена':n>=18?'Угроз нет':n>=16?'Нужна проверка':n>=14?'Угрозы изолированы':n>=10?'Файл в карантине':n>=9?'Процесс остановлен':'Обнаружена угроза'}
 function state(){
  $('state').className='tag '+(n>=18?'good':n>=9?'blue':'bad');$('state').innerHTML='<span class="dot"></span>'+condition();
  $('network').innerHTML=ic(online()?'wifi':'off',19);$('network').title=online()?'Сеть подключена':'Сеть отключена'
 }
 function appView(){
+ if(mission)return recoveryView();
  let title,items,desc;
  if(app===1){title='Загрузки';items=dataFiles();desc='Виртуальные файлы доступны только для просмотра.'}
  if(app===2){title='Процессы · ЦП '+(running()?94:9)+' %';items=procs();desc='Слева указан PID, справа — доля процессорного времени.'}
@@ -351,6 +518,7 @@ $('title').ondblclick=e=>{if(!e.target.closest('button'))maximize()};
 new ResizeObserver(()=>{win.removeAttribute('style')}).observe(desk);
 const fmt=rows=>rows.map(r=>r.join('   ')).join('\n');
 function result(c){
+ if(mission)return recoverOutput(c);
  if(c==='status')return 'ЦП: '+(running()?94:9)+' %   Сеть: '+(online()?'подключена':'отключена')+'\nЗащита включена · '+condition();
  if(c==='processes')return 'PID   Программа      ЦП\n'+fmt(procs().map(([pid,name,cpu])=>[pid,name.padEnd(12),cpu]));
  if(c==='log')return fmt(events().slice(0,4));
@@ -369,24 +537,28 @@ function accept(raw){
  let t=lessons[n], ok=t&&c===t[0].toLowerCase(), text='',type='';
  if(ok){
  text=result(c);type='ok';n++;
+ if(!mission){
  if(n===1)text+='\nОграничьте доступ к сети.';
  if(n===2)text='Сеть отключена. Учебный ПК изолирован.';
  if(n===3)text='Заявка № 07 принята. Учитель разрешил диагностику.';
  if(n===9)text='Процесс 418 остановлен. ЦП: 9 %.\nФайл F3 остаётся на диске.';
  if(n===17)text='Adele OS запущена заново. Сеть отключена.';
  if(n===19)text='Файлы совпадают с эталоном. Защита работает.\nУчитель разрешил подключиться к сети.';
+ }
  }else if(c==='help')text=t?'Шаг '+(n+1)+'. '+t[1]+'\n'+t[2]+'\nКоманда: '+syntax(t):'Практикум завершён. Откройте итоговый отчёт.';
- else if(['status','log','processes','files downloads','startup','vault'].includes(c)||running()&&c==='inspect 418'||n>=8&&running()&&c==='scan 418'||n>=13&&c==='scan full')text=result(c);
- else if(/^(inspect|scan) (101|226|311)$/.test(c))text='Штатный процесс, подпись проверена. Сравните имя программы с журналом.';
+ else if(mission&&(['status','log','processes','files projects','audit d2'].includes(c)||c==='backups'&&n>=12||c==='check b2'&&n>=14||c==='scan 562'&&n===8||c==='scan full'&&n>=12||c==='compare b2'&&n>=16||c==='verify'&&n>=19))text=result(c);
+ else if(!mission&&(['status','log','processes','files downloads','startup','vault'].includes(c)||running()&&c==='inspect 418'||n>=8&&running()&&c==='scan 418'||n>=13&&c==='scan full'))text=result(c);
+ else if(!mission&&/^(inspect|scan) (101|226|311)$/.test(c))text='Штатный процесс, подпись проверена. Сравните имя программы с журналом.';
  else if(!t)text='Практикум завершён. Доступны команды просмотра.';
  else{
  type='error';attempts++;
  if(/[а-яё]/i.test(c))text='Проверьте раскладку. Используйте латинские буквы.';
  else if(c.includes('<')||c.includes('>'))text='Замените скобки и текст внутри них на значение из вывода.';
+ else if(mission&&recoveryError(c))text=recoveryError(c);
  else if(c==='net on')text='Сеть нельзя подключить до проверки и разрешения учителя.';
- else if(c==='remove confirmed')text='Сначала проверьте карантин и получите разрешение учителя.';
- else if(/^stop (101|226|311)$/.test(c)||/^disable a[13]$/.test(c))text='Это штатный компонент. Сравните данные с результатом проверки.';
- else if(/^quarantine f[14]$/.test(c))text='Для этого файла нет подтверждения угрозы. Он оставлен на месте.';
+ else if(!mission&&c==='remove confirmed')text='Сначала проверьте карантин и получите разрешение учителя.';
+ else if(!mission&&(/^stop (101|226|311)$/.test(c)||/^disable a[13]$/.test(c)))text='Это штатный компонент. Сравните данные с результатом проверки.';
+ else if(!mission&&/^quarantine f[14]$/.test(c))text='Для этого файла нет подтверждения угрозы. Он оставлен на месте.';
  else if(lessons.some(l=>c===l[0].toLowerCase()))text='Сейчас нужен другой шаг. '+t[1]+'.';
  else if(t[6]&&c.split(' ')[0]===t[0].split(' ')[0])text='Сверьте '+(t[6].includes('PID')?'PID процесса':'код объекта')+' с выводом предыдущих команд.';
  else text='Команда не распознана. Введите help или откройте справочник.'
@@ -394,10 +566,8 @@ function accept(raw){
  historyRows.push([raw,text,type,n]);historyRows=historyRows.slice(-65);save();drawTerm();
  if(ok){state();panel();if(n===20)report()}
 }
-const prefix='<b class="mint">student@pc-07</b><span class="dim">:</span><b class="violet">~</b>$';
-$('prefix').innerHTML=prefix;
 function drawTerm(){
- $('welcome').innerHTML=historyRows.length&&historyRows[0][2]==='clear'?'':'<div class="dim">Adele OS 1.0 &nbsp;·&nbsp; Учебный терминал</div>'+(n===0?'<div class="notice">'+bug+'<div><strong>Обнаружена угроза!</strong><div>Подозрительная активность на PC-07.</div><div class="dim">Источник неизвестен.</div></div></div><p>Введите <b class="mint">status</b> для диагностики системы.</p>':'');
+ $('welcome').innerHTML=historyRows.length&&historyRows[0][2]==='clear'?'':'<div class="dim">Adele OS 1.0 &nbsp;·&nbsp; Учебный терминал</div>'+(n===0?mission?'<div class="notice">'+lock+'<div><strong>Файлы заблокированы!</strong><div>Не открываются три проекта.</div><div class="dim">Последнее изменение в 10:17.</div></div></div><p>Введите <b class="mint">status</b> для проверки PC-12.</p>':'<div class="notice">'+bug+'<div><strong>Обнаружена угроза!</strong><div>Подозрительная активность на PC-07.</div><div class="dim">Источник неизвестен.</div></div></div><p>Введите <b class="mint">status</b> для диагностики системы.</p>':'');
  $('history').innerHTML=historyRows.map(([c,res,k,v])=>k==='clear'?'':'<div class="cmd">'+prefix+' '+esc(c)+'</div><div class="result '+(k==='error'?'coral':'')+'">'+esc(res)+'</div>'+(k==='ok'?'<div class="mint">✓ Шаг '+esc(v)+' из 20 выполнен</div>':'')).join('');
  $('term').scrollTop=$('term').scrollHeight
 }
@@ -405,6 +575,6 @@ $('term').onclick=e=>{if(!getSelection().toString()&&!e.target.closest('button,i
 $('prompt').onsubmit=e=>{e.preventDefault();accept($('in').value)};
 $('in').onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();pos=Math.min(past.length,Math.max(0,pos+(e.key==='ArrowUp'?-1:1)));$('in').value=past[pos]||''}};
 function refresh(){drawTerm();panel();state();dock()}
-theme();practice();refresh();$('wicon').innerHTML=ic('terminal',18);
+loadMission(mission);theme();practice();refresh();$('wicon').innerHTML=ic('terminal',18);
 if(innerWidth>870)focusInput();
 </script></body></html>
